@@ -184,7 +184,9 @@ const Model = Schema.Struct({
   // Showing cached posts while checking Substack for newer ones.
   fromCache: Schema.Boolean,
   animateToken: Schema.Number,
-  failedImages: Schema.Array(Schema.String)
+  failedImages: Schema.Array(Schema.String),
+  // The ?confirmed/?reason pair the banner was last shown for.
+  handledConfirmation: Schema.NullOr(Schema.String)
 })
 
 export const Newsletter = Html.component({
@@ -205,16 +207,22 @@ export const Newsletter = Html.component({
       posts: [],
       fromCache: false,
       animateToken: 0,
-      failedImages: []
+      failedImages: [],
+      handledConfirmation: null
     }).run(LoadCachedPosts.make()),
   update: {
     // The confirmation email's redirect lands with ?confirmed= and maybe
     // ?reason=. Show the banner once, then tidy the address bar; the
     // tidied URL delivers nulls, which leave the banner up.
     ReceivedConfirmation: ($, { confirmed, reason }) => {
+      const key = confirmed === null && reason === null ? null : `${confirmed}|${reason}`
+      // The tidied URL delivers nulls: keep the banner, and allow a later
+      // confirmation (even the same one) to show again.
+      if (key === null) return $.evolve({ handledConfirmation: null })
+      if (key === $.model.handledConfirmation) return $
       const banner = bannerFor(confirmed, reason)
-      if (!banner || $.model.banner) return $
-      return $.evolve({ banner })
+      if (!banner) return $.evolve({ handledConfirmation: key })
+      return $.evolve({ banner, handledConfirmation: key })
         .run(CaptureEvent.make({
           event: "newsletter_confirmation_viewed",
           properties: { confirmed: confirmed === "1", reason: reason || null }

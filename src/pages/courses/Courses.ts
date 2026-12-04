@@ -4,7 +4,7 @@ import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { Nav } from "../../components/navLinks.ts"
-import { convexToken } from "../../lib/clerk.ts"
+import { convexToken, syncUser } from "../../lib/clerk.ts"
 import { api, convexQuery } from "../../lib/convex.ts"
 import { AppRoute } from "../../routes.ts"
 import pageCss from "../../styles/pages/courses.css?url"
@@ -26,6 +26,9 @@ const CoursesMessage = UiSchema.TaggedEnum({
 
 const LoadCourses = Command.make("LoadCourses", {}, () =>
   Effect.gen(function*() {
+    // The old page synced the Convex user (via its auth controls) before
+    // asking for courses, so access granted by email shows on a first visit.
+    yield* syncUser.pipe(Effect.catch((error) => Effect.logError("syncUser failed", error)))
     // The old page treated a Clerk failure as "Something went wrong."
     const token = yield* convexToken.pipe(
       Effect.catch(() => Effect.fail(CoursesMessage.FailedCourses({ text: "Something went wrong." })))

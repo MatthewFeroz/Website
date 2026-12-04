@@ -64,12 +64,26 @@ const pick = (raw: Results): Results => ({
 
 // Just-finished results come from storage; otherwise Convex. No results
 // sends the visitor to the diagnostic start, as before.
+// Unreadable saved results are cleared, or the landing page would send the
+// visitor straight back here.
+const readLocalResults = (): Results | null => {
+  const local = storage.get(QuizKeys.results)
+  if (!local) return null
+  try {
+    return JSON.parse(local) as Results
+  } catch {
+    storage.remove(QuizKeys.results)
+    storage.remove(QuizKeys.completed)
+    return null
+  }
+}
+
 const LoadResults = Command.make("LoadResults", {}, () =>
   Effect.gen(function*() {
     const userId = quizSession.userId()
     const loggedIn = !!userId
-    const local = storage.get(QuizKeys.results)
-    if (local) return M.Loaded({ results: pick(JSON.parse(local) as Results), loggedIn })
+    const local = readLocalResults()
+    if (local) return M.Loaded({ results: pick(local), loggedIn })
     const db = yield* convexQuery<Results | null>(api.diagnostic.getDiagnosticResults, {
       userId: userId || undefined,
       guestId: storage.get(QuizKeys.guestId) || undefined

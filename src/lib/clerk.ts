@@ -56,7 +56,12 @@ export const getClerk = Effect.tryPromise({
 export const convexToken = Effect.gen(function*() {
   const clerk = yield* getClerk
   if (!clerk.session) return null
-  return yield* Effect.promise(() => clerk.session!.getToken({ template: "convex" }))
+  const session = clerk.session
+  return yield* Effect.tryPromise({
+    try: () => session.getToken({ template: "convex" }),
+    catch: (error) =>
+      new ClerkLoadFailed({ message: "Clerk token request failed: " + (error instanceof Error ? error.message : String(error)) })
+  })
 })
 
 export interface SyncedUser {

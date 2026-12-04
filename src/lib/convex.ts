@@ -13,8 +13,6 @@ export class ConvexCallFailed extends Data.TaggedError("ConvexCallFailed")<{
   readonly message: string
 }> {}
 
-let client: ConvexHttpClient | undefined
-const getClient = (): ConvexHttpClient => (client ??= new ConvexHttpClient(env().convexUrl))
 
 const nameOf = (fn: FunctionReference<any>): string =>
   (fn as any)[Symbol.for("functionName")] ?? String(fn)
@@ -23,9 +21,10 @@ const nameOf = (fn: FunctionReference<any>): string =>
 const call = <A>(fn: FunctionReference<any>, token: string | null | undefined, run: (c: ConvexHttpClient) => Promise<A>) =>
   Effect.tryPromise({
     try: () => {
-      const c = getClient()
+      // A client per call: auth is client state, and a shared client lets one
+      // call's setAuth/clearAuth change another call still queued.
+      const c = new ConvexHttpClient(env().convexUrl)
       if (token) c.setAuth(token)
-      else c.clearAuth()
       return run(c)
     },
     catch: (error) =>

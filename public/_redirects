@@ -1,0 +1,21 @@
+# Old directory-index URLs (the site used /coaching/index.html etc.)
+/account/index.html /account 301
+/ai-coaching/index.html /ai-coaching 301
+/ai-coaching-for-ceos/index.html /ai-coaching-for-ceos 301
+/ai-coaching-for-lawyers/index.html /ai-coaching-for-lawyers 301
+/ai-coaching-for-surgeons/index.html /ai-coaching-for-surgeons 301
+/coaching/index.html /coaching 301
+/contact/index.html /contact 301
+/courses/index.html /courses 301
+/events/index.html /events 301
+/guide/index.html /guide 301
+/newsletter/index.html /newsletter 301
+/newsletter/confirm/index.html /newsletter/confirm 301
+/platform/index.html /platform 301
+/platform/success/index.html /platform/success 301
+/privacy/index.html /privacy 301
+/quizzes/index.html /quizzes 301
+/resume/index.html /resume 301
+/roadmap/index.html /roadmap 301
+/sponsorship/index.html /sponsorship 301
+/terms/index.html /terms 301

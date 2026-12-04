@@ -60,7 +60,7 @@ const M = UiSchema.TaggedEnum({
 
 // Loads the quiz for a signed-in quiz user. A missing quiz or a failed load
 // alerts and leaves for the dashboard, as before.
-const LoadQuiz = Command.make("LoadQuiz", { args: { quizId: Schema.String } }, ({ quizId }) =>
+const LoadQuiz = Command.make("LoadQuiz", { args: { quizId: Schema.String }, mode: "switch" }, ({ quizId }) =>
   Effect.gen(function*() {
     if (!quizSession.userId()) return M.NotLoggedIn()
     const quiz = yield* convexQuery<

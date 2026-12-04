@@ -28,7 +28,9 @@ const M = PlatformSuccessMessage
 // One lookup against Convex. `wait` delays it by the old 2s poll interval.
 const FetchPurchase = Command.make(
   "FetchPurchase",
-  { args: { sessionId: Schema.String, wait: Schema.Boolean } },
+  // "switch": a newer lookup (another session, a retry) cuts the older one,
+  // so a late response can't show the wrong code.
+  { args: { sessionId: Schema.String, wait: Schema.Boolean }, mode: "switch" },
   ({ sessionId, wait }) =>
     Effect.gen(function*() {
       if (wait) yield* Effect.sleep("2 seconds")

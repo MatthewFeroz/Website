@@ -4,7 +4,7 @@ import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { Nav } from "../../components/navLinks.ts"
-import { authChanges, convexToken, getClerk } from "../../lib/clerk.ts"
+import { authChanges, convexToken, getClerk, syncUser } from "../../lib/clerk.ts"
 import { api, convexMutation, convexQuery } from "../../lib/convex.ts"
 import pageCss from "../../styles/pages/course.css?url"
 import { liveSearch } from "../../lib/search.ts"
@@ -52,10 +52,13 @@ const CourseMessage = UiSchema.TaggedEnum({
 const withToken = <A, E>(f: (token: string | null) => Effect.Effect<A, E>) =>
   convexToken.pipe(Effect.orElseSucceed(() => null), Effect.flatMap(f))
 
-const LoadCourse = Command.make("LoadCourse", { args: { slug: Schema.String } }, ({ slug }) =>
+const LoadCourse = Command.make("LoadCourse", { args: { slug: Schema.String }, mode: "switch" }, ({ slug }) =>
   Effect.gen(function*() {
     const clerk = yield* getClerk
     if (!clerk.user) return CourseMessage.SignedOut()
+    // Make sure the Convex user row exists first, as the old page did by
+    // awaiting the auth controls; a first visit fails getCourse otherwise.
+    yield* syncUser.pipe(Effect.catch((error) => Effect.logError("syncUser failed", error)))
     const course = yield* withToken((token) => convexQuery<CourseResponse | null>(api.courses.getCourse, { slug }, token))
     if (!course) return CourseMessage.NotFound()
     return CourseMessage.LoadedCourse({
