@@ -107,14 +107,18 @@ type PlayerEvent =
   | { readonly _tag: "ended" }
 
 // The lesson player. It loads `src` (resuming where the viewer left off)
-// whenever the args change, and reports progress and the end of a lesson.
+// when `src` changes, and reports progress and the end of a lesson. Only
+// `src` triggers a reload: the other args change as progress is saved.
 const CoursePlayer = Mount.makeStream(
   "CoursePlayer",
   { args: { src: Schema.String, poster: Schema.String, resumeAt: Schema.Number, duration: Schema.Number } },
   (video: HTMLVideoElement, initial, changes) =>
     Stream.callback<PlayerEvent>(Effect.fnUntraced(function*(queue) {
+      let loadedSrc: string | null = null
       const load = (args: typeof initial) =>
         Effect.sync(() => {
+          if (args.src === loadedSrc) return
+          loadedSrc = args.src
           video.removeAttribute("src")
           video.load()
           if (!args.src) return
