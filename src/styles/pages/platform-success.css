@@ -1,0 +1,115 @@
+        .access-code-container {
+    background: linear-gradient(135deg, #252528 0%, #1e1e21 100%);
+    border: 2px solid #f85f00;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    text-align: center;
+}
+.access-code-label {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+.access-code {
+    color: #f85f00;
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 4px;
+    margin: 1rem 0;
+    word-break: break-all;
+}
+.copy-button {
+    background: transparent;
+    border: 1px solid #f85f00;
+    color: #f85f00;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.copy-button:hover {
+    background: #f85f00;
+    color: #fff;
+}
+.copy-button.copied {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: #fff;
+}
+.email-confirmation {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    margin-top: 1.5rem;
+}
+.email-confirmation strong {
+    color: #fff;
+}
+.loading-container {
+    text-align: center;
+    padding: 3rem;
+}
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #252528;
+    border-top-color: #f85f00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.loading-text {
+    color: #94a3b8;
+    font-size: 1rem;
+}
+.error-container {
+    background: #2d1f1f;
+    border: 1px solid #ef4444;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 500px;
+    text-align: center;
+}
+.error-icon {
+    color: #ef4444;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.error-title {
+    color: #fff;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+.error-message {
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+.retry-button {
+    background: #ef4444;
+    border: none;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    transition: background 0.2s ease;
+}
+.retry-button:hover {
+    background: #dc2626;
+}
+.hidden {
+    display: none !important;
+}

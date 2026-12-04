@@ -2,10 +2,13 @@
   "name": "matthewferoz-website",
   "version": "1.0.0",
   "description": "",
-  "main": "main.js",
+  "main": "src/entry.client.ts",
   "packageManager": "bun@1.3.13",
   "scripts": {
-    "start": "bun dev-server.js",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
     "dev": "bunx convex dev",
     "deploy": "bunx convex deploy",
     "test": "bun test"
@@ -17,16 +20,25 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/MatthewFeroz/Website/issues"
   },
   "homepage": "https://github.com/MatthewFeroz/Website#readme",
   "dependencies": {
+    "@typeform/embed": "^6.1.2",
     "convex": "^1.31.5",
+    "effect": "4.2.0",
     "fast-xml-parser": "^5.5.9",
+    "gsap": "3.12.5",
+    "mediabunny": "1.45.4",
+    "posthog-js": "^1.457.6",
     "posthog-node": "^5.33.3",
     "resend": "^4.0.1",
     "stripe": "^17.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "8.4.1"
   }
 }

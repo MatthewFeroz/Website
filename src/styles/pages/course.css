@@ -1,0 +1,24 @@
+        .course-wrap { max-width:1180px; margin:0 auto; padding:6.5rem 1.5rem 4rem; }
+.course-title-row { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+.course-title-row h1 { margin:0; }
+.course-pct { color:#f85f00; font-weight:600; }
+.course-layout { display:grid; grid-template-columns:1fr 340px; gap:1.5rem; align-items:start; }
+@media (max-width:900px){ .course-layout{ grid-template-columns:1fr; } }
+.player-col video { width:100%; border-radius:12px; background:#000; aspect-ratio:16/9; }
+.lesson-now-title { margin:1rem 0 .3rem; font-size:1.3rem; }
+.lesson-now-desc { color:#9aa0aa; }
+.playlist { background:#1e1e21; border:1px solid #2a2a2e; border-radius:12px; overflow:hidden; }
+.playlist h3 { margin:0; padding:1rem 1.2rem; border-bottom:1px solid #2a2a2e; font-size:1rem; }
+.pl-item { display:flex; gap:.7rem; align-items:flex-start; padding:.8rem 1.2rem; cursor:pointer; border-bottom:1px solid #2a2a2e; }
+.pl-item:last-child { border-bottom:none; }
+.pl-item:hover { background:#26262a; }
+.pl-item.active { background:#2a1f16; border-left:3px solid #f85f00; }
+.pl-check { width:20px; height:20px; border-radius:50%; border:2px solid #3a3a40; flex:0 0 auto; margin-top:2px; display:flex; align-items:center; justify-content:center; font-size:.65rem; color:#fff; }
+.pl-check.done { background:#43c463; border-color:#43c463; }
+.pl-text { flex:1; }
+.pl-text .t { font-size:.92rem; }
+.pl-text .d { color:#9aa0aa; font-size:.78rem; margin-top:.15rem; }
+.locked-box, .center-note { text-align:center; color:#9aa0aa; padding:3rem 1rem; }
+.locked-box a, .signin-cta { display:inline-block; background:#f85f00; color:#fff; padding:.7rem 1.5rem; border-radius:9px; text-decoration:none; font-weight:600; border:none; cursor:pointer; font-family:inherit; }
+.nav-auth-slot { display:flex; align-items:center; }
+.auth-signin-btn { background:#f85f00; color:#fff; border:none; border-radius:8px; padding:.5rem 1.1rem; font-weight:600; cursor:pointer; font-family:inherit; }

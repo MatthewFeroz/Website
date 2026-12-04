@@ -1,0 +1,18 @@
+        .cal-section {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    background: var(--bg-dark);
+}
+.cal-embed {
+    display: block;
+    width: 100%;
+    height: 750px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+@media (max-width: 768px) {
+    .cal-embed { height: 900px; }
+}
