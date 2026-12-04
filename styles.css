@@ -1982,7 +1982,62 @@ main.home-fold {
   padding: calc(var(--avail) * 0.04) var(--space-lg);
 }
 
+/* Hand-drawn app icons floating around the homepage headline */
+main.home-fold {
+  position: relative;
+  overflow: hidden;
+}
+
+.float-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.float-icon {
+  --size: clamp(64px, min(7vw, calc(var(--avail) * 0.13)), 112px);
+  --tilt: 0deg;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.5));
+  animation: float-icon 7s ease-in-out infinite;
+}
+
+.fi-1 { --tilt: -8deg; top: 14%; left: 9%; animation-delay: -1s; }
+.fi-2 { --tilt: 7deg;  top: 10%; right: 12%; animation-delay: -3.5s; }
+.fi-3 { --tilt: 6deg;  top: 46%; left: 4%; animation-delay: -5s; }
+.fi-4 { --tilt: -6deg; top: 50%; right: 5%; animation-delay: -2s; }
+.fi-5 { --tilt: -5deg; bottom: 9%; left: 15%; animation-delay: -4.2s; }
+
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--tilt) + 2deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-icon { animation: none; }
+}
+
+/* Phones: smaller icons in the empty bands above the headline and below the links */
+@media (max-width: 768px) {
+  .float-icon {
+    --size: clamp(44px, 13vw, 56px);
+    animation: none;
+  }
+
+  .fi-1 { top: 3%; left: 9%; }
+  .fi-2 { top: 2%; right: 11%; left: auto; }
+  .fi-3 { top: 6%; left: calc(50% - var(--size) / 2); }
+  .fi-4 { top: auto; bottom: 3%; right: 14%; }
+  .fi-5 { bottom: 4%; left: 16%; }
+}
+
 .home-intro {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: min(76rem, 92vw);
   text-align: center;
