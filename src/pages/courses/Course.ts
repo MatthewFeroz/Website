@@ -2,6 +2,7 @@ import { Effect, Queue, Schema, Stream } from "effect"
 import { Command, type Component, Head, Mount, Subscription, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
+import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { authChanges, convexToken, getClerk, syncUser } from "../../lib/clerk.ts"
 import { api, convexMutation, convexQuery } from "../../lib/convex.ts"
@@ -343,7 +344,8 @@ export const Course = Html.component({
             )
           )
         )
-      )
+      ),
+      SiteFooter(h)
     )
   }
 })

@@ -31,8 +31,8 @@ Localhost always talks to the dev Clerk and Convex deployments (`src/lib/env.ts`
 ### Pages and components
 - `src/pages/`: one component per page, in subfolders for `courses/`, `newsletter/`, `platform/` and `quizzes/`.
 - `src/components/`: shared UI.
-  - `Navbar` (`pinned` keeps it from hiding on scroll; a CTA with `emits` sends `ClickedCta`)
-  - `Footer`, `AuthControls` (Clerk), `Typeform` popup, `CalInline`, `KitForm`, `Faq`
+  - `Navbar` and `SiteFooter`: one header and footer on every page (the homepage has its own small footer). `authSignOutUrl` adds the Clerk sign-in slot on course pages.
+  - `AuthControls` (Clerk), `Typeform` popup, `CalInline`, `KitForm`, `Faq`
 - `src/lib/`: browser-side helpers.
   - `convex.ts` (`ConvexHttpClient` with `anyApi`), `clerk.ts`, `env.ts`
   - `analytics.ts` (lazy posthog-js), `browser.ts` (`AppNavigation`, a storage wrapper that never throws)

@@ -5,6 +5,8 @@ import { Navbar } from "../components/Navbar.ts"
 import { SiteFooter } from "../components/Footer.ts"
 import { fontAwesome } from "../components/head.ts"
 
+const external = { target: "_blank", rel: "noopener" }
+
 export const Sponsorship = Html.component({
   name: "Sponsorship",
   model: Schema.Struct({}),
@@ -46,27 +48,9 @@ export const Sponsorship = Html.component({
           h.section(
             h.h2("WHY SPONSOR?"),
             h.p(
-              "I make videos about AI, software, and the people building with them. My viewers are software engineers who are eager to learn, build, and ",
+              "I make videos about AI, software, and the people building with them. My viewers are experienced software engineers, not beginners, and they're eager to learn, build, and ",
               h.em("try new tools"),
               "."
-            )
-          ),
-          h.section(
-            h.h2("THE NUMBERS"),
-            h.p(
-              "Over the past year my videos got ",
-              h.strong("65,000+ views"),
-              " and ",
-              h.strong("2,000 hours of watch time"),
-              ", up 36% from the year before. My two videos on Theo's T3 Code alone passed 24,000 views."
-            )
-          ),
-          h.section(
-            h.h2("DEMOGRAPHICS"),
-            h.p(
-              "This isn't a beginner audience. ",
-              h.strong("75% of my viewers are over 25"),
-              ", and half are 25 to 34. Nearly half of all watch time happens on a computer, where viewers can try your product right away."
             )
           ),
           h.section(
@@ -75,6 +59,23 @@ export const Sponsorship = Html.component({
               h.li("Video sponsorships and integrations"),
               h.li("Social media promotion"),
               h.li("Long-term partnerships")
+            )
+          ),
+          h.section(
+            h.h2("SPONSOR WALL"),
+            h.div.class("sponsor-wall").children(
+              h.a.class("sponsor-short").attrs({ href: "https://www.youtube.com/watch?v=Aj461QwXe1U", ...external }).children(
+                h.img.attrs({ src: "https://i.ytimg.com/vi/Aj461QwXe1U/maxresdefault.jpg", alt: "Train Your Own AI Model in 15 Mins, a video made with NVIDIA", width: "1280", height: "720", loading: "lazy", style: "object-position: 100% 50%" }),
+                h.strong("NVIDIA")
+              ),
+              h.a.class("sponsor-short").attrs({ href: "https://www.youtube.com/shorts/SLct5ilqwUY", ...external }).children(
+                h.img.attrs({ src: "https://i.ytimg.com/vi/SLct5ilqwUY/maxresdefault.jpg", alt: "Better outside in Vegas this December, a short made with Cloudflare", width: "1280", height: "720", loading: "lazy" }),
+                h.strong("Cloudflare")
+              ),
+              h.a.class("sponsor-short").attrs({ href: "https://www.youtube.com/shorts/U0DlFMbRx2E", ...external }).children(
+                h.img.attrs({ src: "https://i.ytimg.com/vi/U0DlFMbRx2E/oardefault.jpg", alt: "How Boot.dev Helped Me Go From Biomedical to Software Engineer, a short made with Boot.dev", width: "1080", height: "1920", loading: "lazy" }),
+                h.strong("Boot.dev")
+              )
             )
           ),
           h.section(
@@ -91,18 +92,6 @@ export const Sponsorship = Html.component({
             )
           ),
           h.section(
-            h.h2("PAST SPONSORS"),
-            h.p(
-              "I've worked with ",
-              h.a.attrs({ href: "https://developer.nvidia.com/brev", target: "_blank", rel: "noopener" }).children("NVIDIA"),
-              ", ",
-              h.a.attrs({ href: "https://www.boot.dev", target: "_blank", rel: "noopener" }).children("boot.dev"),
-              ", and ",
-              h.a.attrs({ href: "https://www.getcracked.io", target: "_blank", rel: "noopener" }).children("getcracked.io"),
-              ". Will yours be next?"
-            )
-          ),
-          h.section(
             h.p(
               "Include your product, what you have in mind, and your campaign dates. You can also ",
               h.a.attrs({ href: "https://www.youtube.com/@MattFeroz/videos", target: "_blank", rel: "noopener" }).children("watch my videos"),
@@ -111,7 +100,7 @@ export const Sponsorship = Html.component({
           ),
           h.div.class("sponsor-contact").children(
             "Email ",
-            h.a.attr("href", "mailto:mattnoorferoz@gmail.com?subject=Video%20sponsorship%20inquiry").children("mattnoorferoz@gmail.com"),
+            h.a.attr("href", "mailto:alivecompanybusiness@gmail.com?subject=Video%20sponsorship%20inquiry").children("alivecompanybusiness@gmail.com"),
             " for pricing and availability"
           )
         )

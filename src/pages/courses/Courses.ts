@@ -2,6 +2,7 @@ import { Effect, Schema } from "effect"
 import { Command, Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
+import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { convexToken, syncUser } from "../../lib/clerk.ts"
 import { api, convexQuery } from "../../lib/convex.ts"
@@ -124,6 +125,7 @@ export const Courses = Html.component({
         h.div.id("loading").class("center-note")
           .attr("hidden", model.status === "loaded" ? "" : undefined)
           .children(model.status === "failed" ? model.errorText : "Loading courses…")
-      )
+      ),
+      SiteFooter(h)
     )
 })
