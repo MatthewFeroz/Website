@@ -101,6 +101,13 @@ p {
   display: none;
 }
 
+/* The SPONSORS button and the course pages' sign-in controls, side by side */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .navbar-hidden {
   transform: translateY(-100%);
 }
@@ -347,7 +354,8 @@ p {
     display: flex;
     justify-self: center;
   }
-  .nav-cta {
+  .nav-cta,
+  .nav-actions {
     justify-self: end;
   }
   .nav-toggle {
