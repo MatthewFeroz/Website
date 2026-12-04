@@ -12,6 +12,7 @@
 .progress-fill { height:100%; background:#f85f00; }
 .access-banner { background:#241a12; border:1px solid #f85f00; border-radius:12px; padding:1.1rem 1.4rem; margin-bottom:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
 .access-banner a { background:#f85f00; color:#fff; padding:.6rem 1.3rem; border-radius:8px; text-decoration:none; font-weight:600; white-space:nowrap; }
+.access-banner[hidden] { display:none; }
 .nav-auth-slot { display:flex; align-items:center; }
 .auth-signin-btn { background:#f85f00; color:#fff; border:none; border-radius:8px; padding:.5rem 1.1rem; font-weight:600; cursor:pointer; font-family:inherit; }
 .center-note { text-align:center; color:#9aa0aa; padding:3rem 0; }
