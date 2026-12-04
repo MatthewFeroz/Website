@@ -1,0 +1,52 @@
+import { Schema } from "effect"
+import { Route } from "effect/ui"
+
+// Every page of matthewferoz.com. Effect UI prints paths without a trailing
+// slash, so `/coaching/` is now `/coaching` (Cloudflare Pages redirects the
+// old form). Old `.html` quiz and course URLs redirect the same way.
+export const AppRoute = Route.union({
+  Home: Route.make("/"),
+  Coaching: Route.make("/coaching"),
+  Contact: Route.make("/contact"),
+  Guide: Route.make("/guide"),
+  AiCoaching: Route.make("/ai-coaching"),
+  AiCoachingCeos: Route.make("/ai-coaching-for-ceos"),
+  AiCoachingLawyers: Route.make("/ai-coaching-for-lawyers"),
+  AiCoachingSurgeons: Route.make("/ai-coaching-for-surgeons"),
+  Account: Route.make("/account"),
+  Courses: Route.make("/courses"),
+  Course: Route.make("/courses/course", { search: { slug: Schema.optional(Schema.String) } }),
+  CoursesAdmin: Route.make("/courses/admin"),
+  Events: Route.make("/events"),
+  Newsletter: Route.make("/newsletter", {
+    search: { confirmed: Schema.optional(Schema.String), reason: Schema.optional(Schema.String) }
+  }),
+  NewsletterConfirm: Route.make("/newsletter/confirm", { search: { token: Schema.optional(Schema.String) } }),
+  Platform: Route.make("/platform"),
+  PlatformSuccess: Route.make("/platform/success", { search: { session_id: Schema.optional(Schema.String) } }),
+  Privacy: Route.make("/privacy"),
+  Terms: Route.make("/terms"),
+  Resume: Route.make("/resume"),
+  Roadmap: Route.make("/roadmap"),
+  Sponsorship: Route.make("/sponsorship"),
+  Quizzes: Route.make("/quizzes"),
+  Quiz: Route.make("/quizzes/quiz", { search: { id: Schema.optional(Schema.String) } }),
+  QuizDashboard: Route.make("/quizzes/dashboard"),
+  QuizResources: Route.make("/quizzes/resources"),
+  Diagnostic: Route.make("/quizzes/diagnostic"),
+  DiagnosticQuiz: Route.make("/quizzes/diagnostic-quiz"),
+  DiagnosticResults: Route.make("/quizzes/diagnostic-results"),
+  NotFound: Route.make("/*")
+})
+export type AppRoute = typeof AppRoute.Type
+
+// Paths written to static HTML at build time (everything but the catch-all).
+export const prerenderPaths: ReadonlyArray<string> = [
+  "/", "/coaching", "/contact", "/guide", "/ai-coaching", "/ai-coaching-for-ceos",
+  "/ai-coaching-for-lawyers", "/ai-coaching-for-surgeons", "/account", "/courses",
+  "/courses/course", "/courses/admin", "/events", "/newsletter", "/newsletter/confirm",
+  "/platform", "/platform/success", "/privacy", "/terms", "/resume", "/roadmap",
+  "/sponsorship", "/quizzes", "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources",
+  "/quizzes/diagnostic", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
+  "/404-not-found"
+]

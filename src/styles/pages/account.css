@@ -1,0 +1,24 @@
+        .account-section { max-width: 720px; margin: 0 auto; padding: 8rem 1.5rem 4rem; }
+.account-card {
+    background: #1e1e21; border: 1px solid #2a2a2e; border-radius: 16px;
+    padding: 2.5rem; text-align: center;
+}
+.account-card h1 { margin: 0 0 .5rem; }
+.account-muted { color: #9aa0aa; }
+.account-row { margin: 1.25rem 0; }
+.account-status-ok { color: #43c463; font-weight: 600; }
+.account-status-no { color: #ff8a65; font-weight: 600; }
+.auth-signin-btn, #signin-btn {
+    background: #f85f00; color: #fff; border: none; border-radius: 10px;
+    padding: .85rem 2rem; font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+}
+.auth-signin-btn:hover, #signin-btn:hover { background: #ff7a1f; }
+#user-button { display: flex; justify-content: center; margin-bottom: 1rem; }
+.account-actions { margin-top: 1.5rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.account-actions a {
+    display: inline-block; padding: .75rem 1.5rem; border-radius: 10px;
+    text-decoration: none; font-weight: 600;
+}
+.btn-primary { background: #f85f00; color: #fff; }
+.btn-ghost { border: 1px solid #2a2a2e; color: #e7e7ea; }

@@ -1,0 +1,17 @@
+        .courses-wrap { max-width: 1100px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
+.courses-head { text-align:center; margin-bottom:2.5rem; }
+.courses-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:1.5rem; }
+.course-card { background:#1e1e21; border:1px solid #2a2a2e; border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .15s, border-color .15s; }
+.course-card:hover { transform:translateY(-3px); border-color:#f85f00; }
+.course-thumb { aspect-ratio:16/9; background:#141416 center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:#3a3a40; font-size:2rem; }
+.course-body { padding:1.1rem 1.2rem 1.3rem; flex:1; display:flex; flex-direction:column; }
+.course-body h3 { margin:0 0 .4rem; font-size:1.15rem; }
+.course-body p { color:#9aa0aa; font-size:.9rem; margin:0 0 1rem; flex:1; }
+.course-meta { display:flex; gap:1rem; color:#cbd5e1; font-size:.82rem; }
+.progress-track { height:6px; background:#141416; border-radius:6px; overflow:hidden; margin-top:.8rem; }
+.progress-fill { height:100%; background:#f85f00; }
+.access-banner { background:#241a12; border:1px solid #f85f00; border-radius:12px; padding:1.1rem 1.4rem; margin-bottom:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+.access-banner a { background:#f85f00; color:#fff; padding:.6rem 1.3rem; border-radius:8px; text-decoration:none; font-weight:600; white-space:nowrap; }
+.nav-auth-slot { display:flex; align-items:center; }
+.auth-signin-btn { background:#f85f00; color:#fff; border:none; border-radius:8px; padding:.5rem 1.1rem; font-weight:600; cursor:pointer; font-family:inherit; }
+.center-note { text-align:center; color:#9aa0aa; padding:3rem 0; }
