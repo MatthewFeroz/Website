@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Newsletter | Matt Feroz</title>
     <meta name="description" content="The NYC AI event guide. Subscribe to Matt Feroz's newsletter for what he's hosting, where he'll be attending, and the AI events worth showing up to." />
-    <link rel="stylesheet" href="/styles.css?v=sponsorship-1">
+    <link rel="stylesheet" href="/styles.css?v=chrome-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
       :root {
@@ -51,6 +51,7 @@
         border: 1px solid var(--nl-border-soft);
         border-radius: 16px;
         padding: 1.75rem 1.75rem 1.5rem;
+        box-sizing: border-box;
         text-align: left;
       }
       .nl-form {
@@ -122,6 +123,7 @@
         max-width: 560px;
         margin: 0 auto 1rem;
         padding: 1rem 1.15rem;
+        box-sizing: border-box;
         border-radius: 12px;
         font-size: .95rem;
         line-height: 1.5;
@@ -180,11 +182,9 @@
                         <a href="/roadmap/" class="nav-dropdown-item">100 Hours Back AI Roadmap</a>
                     </div>
                 </div>
-                <a href="https://www.skool.com/feroz-academy-1644" target="_blank" rel="noopener" class="nav-link">Community</a>
-                <a href="https://www.youtube.com/@MattFeroz" target="_blank" class="nav-link">YouTube</a>
                 <a href="/newsletter/" class="nav-link">Newsletter</a>
             </nav>
-            <a href="https://form.typeform.com/to/VrRYF3dQ" target="_blank" rel="noopener" class="nav-cta" data-tf-popup="VrRYF3dQ" data-tf-medium="site-cta" data-tf-size="70" data-tf-opacity="100" data-tf-disable-auto-focus><span class="cta-full">BOOK A FREE CALL</span><span class="cta-short">BOOK</span></a>
+            <a href="/sponsorship" class="nav-cta"><span class="cta-full">SPONSORS</span><span class="cta-short">SPONSORS</span></a>
         </div>
         <div id="mobile-menu" class="mobile-menu" hidden>
             <button class="mobile-close" aria-label="Close menu">✕</button>
@@ -196,10 +196,8 @@
                     <a href="/roadmap/" class="mobile-link">100 Hours Back AI Roadmap</a>
                 </div>
             </div>
-            <a href="https://www.skool.com/feroz-academy-1644" target="_blank" rel="noopener" class="mobile-link">Community</a>
-            <a href="https://www.youtube.com/@MattFeroz" target="_blank" class="mobile-link">YouTube</a>
             <a href="/newsletter/" class="mobile-link">Newsletter</a>
-            <a href="https://form.typeform.com/to/VrRYF3dQ" target="_blank" rel="noopener" class="mobile-cta" data-tf-popup="VrRYF3dQ" data-tf-medium="site-cta-mobile" data-tf-size="70" data-tf-opacity="100" data-tf-disable-auto-focus>BOOK A FREE CALL</a>
+            <a href="/sponsorship" class="mobile-cta">SPONSORS</a>
         </div>
     </header>
     <main>
@@ -267,14 +265,16 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <a href="/" class="footer-logo">MATT FEROZ</a>
-            <nav class="footer-menu">
+            <nav class="footer-menu" aria-label="Footer">
                 <a href="/sponsorship" class="footer-link">Sponsorship</a>
-                <a href="https://www.youtube.com/@MattFeroz" target="_blank" class="footer-link">YouTube</a>
-                <a href="https://www.instagram.com/mattferoz" target="_blank" class="footer-link">Instagram</a>
+                <a href="https://www.youtube.com/@MattFeroz" target="_blank" rel="noopener" class="footer-link">YouTube</a>
+                <a href="https://x.com/matt_feroz" target="_blank" rel="noopener" class="footer-link">X</a>
+                <a href="https://www.linkedin.com/in/matthewferoz/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+                <a href="https://github.com/MatthewFeroz" target="_blank" rel="noopener" class="footer-link">GitHub</a>
+                <a href="https://www.instagram.com/mattferoz" target="_blank" rel="noopener" class="footer-link">Instagram</a>
                 <a href="/newsletter/" class="footer-link">Newsletter</a>
-                <a href="https://www.skool.com/feroz-academy-1644" target="_blank" rel="noopener" class="footer-link">Community</a>
-                <a href="/terms/" class="footer-link">Terms &amp; Conditions</a>
-                <a href="/privacy/" class="footer-link">Privacy Policy</a>
+                <a href="/terms/" class="footer-link">Terms</a>
+                <a href="/privacy/" class="footer-link">Privacy</a>
             </nav>
         </div>
     </footer>
@@ -282,7 +282,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="/convex-site.js?v=youtube-feed-2"></script>
-    <script src="/main.js?v=youtube-feed-2" defer></script>
+    <script src="/main.js?v=chrome-1" defer></script>
     <script src="https://embed.typeform.com/next/embed.js" defer></script>
 
     <!-- PostHog Analytics -->
