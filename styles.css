@@ -1970,7 +1970,6 @@ main.sponsorship-page > .sponsor-article {
 .sponsor-short strong { display: block; color: var(--white); font-size: 0.9rem; }
 .sponsor-short:hover img { opacity: 0.85; transform: translateY(-2px); }
 .sponsor-article a.sponsor-short:hover strong { color: var(--brand); }
-.sponsor-article p.sponsor-also { margin-top: var(--space-lg); }
 .sponsor-quote { margin: 0 0 var(--space-2xl); padding-left: var(--space-lg); border-left: 2px solid rgba(var(--brand-rgb), 0.4); }
 .sponsor-quote p { color: var(--text-muted); }
 .sponsor-quote p span { color: var(--white); }
