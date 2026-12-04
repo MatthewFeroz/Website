@@ -87,6 +87,11 @@ p {
   box-sizing: border-box;
 }
 
+/* Courses pages mount sign-in controls here; take no space until they do */
+.nav-auth-slot:empty {
+  display: none;
+}
+
 .navbar-hidden {
   transform: translateY(-100%);
 }
