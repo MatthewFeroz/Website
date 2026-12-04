@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learning | Matt Feroz</title>
     <meta name="description" content="Discover your skill level with our free diagnostic assessment and master technical interviews with interactive quizzes" />
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/styles.css?v=chrome-1">
     <link rel="stylesheet" href="quiz-styles.css">
     <link rel="icon" href="../favicon.ico">
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="hfp9OR4NF19t4bHZtQV1Sw" async></script>
@@ -14,7 +14,7 @@
     <header class="navbar">
         <div class="nav-inner">
             <a href="/" class="nav-logo"><span class="logo-full">MATT FEROZ</span><span class="logo-short">FEROZ</span></a>
-            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
             <nav class="nav-menu">
                 <a href="/events/" class="nav-link">Events</a>
                 <a href="/coaching/" class="nav-link">Coaching</a>
@@ -26,7 +26,7 @@
                 </div>
                 <a href="/newsletter/" class="nav-link">Newsletter</a>
             </nav>
-            <a href="#" class="nav-cta" id="login-cta"><span class="cta-full">MEMBER LOGIN</span><span class="cta-short">LOGIN</span></a>
+            <a href="/sponsorship" class="nav-cta"><span class="cta-full">SPONSORS</span><span class="cta-short">SPONSORS</span></a>
         </div>
         <div id="mobile-menu" class="mobile-menu" hidden>
             <button class="mobile-close" aria-label="Close menu">✕</button>
@@ -39,7 +39,7 @@
                 </div>
             </div>
             <a href="/newsletter/" class="mobile-link">Newsletter</a>
-            <a href="#" class="mobile-cta" id="mobile-login-cta">MEMBER LOGIN</a>
+            <a href="/sponsorship" class="mobile-cta">SPONSORS</a>
         </div>
     </header>
 
@@ -195,13 +195,16 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <a href="/" class="footer-logo">MATT FEROZ</a>
-            <nav class="footer-menu">
+            <nav class="footer-menu" aria-label="Footer">
                 <a href="/sponsorship" class="footer-link">Sponsorship</a>
-                <a href="https://www.youtube.com/@MattFeroz" target="_blank" class="footer-link">YouTube</a>
-                <a href="https://www.instagram.com/mattferoz" target="_blank" class="footer-link">Instagram</a>
+                <a href="https://www.youtube.com/@MattFeroz" target="_blank" rel="noopener" class="footer-link">YouTube</a>
+                <a href="https://x.com/matt_feroz" target="_blank" rel="noopener" class="footer-link">X</a>
+                <a href="https://www.linkedin.com/in/matthewferoz/" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+                <a href="https://github.com/MatthewFeroz" target="_blank" rel="noopener" class="footer-link">GitHub</a>
+                <a href="https://www.instagram.com/mattferoz" target="_blank" rel="noopener" class="footer-link">Instagram</a>
                 <a href="/newsletter/" class="footer-link">Newsletter</a>
-                <a href="/terms/" class="footer-link">Terms &amp; Conditions</a>
-                <a href="/privacy/" class="footer-link">Privacy Policy</a>
+                <a href="/terms/" class="footer-link">Terms</a>
+                <a href="/privacy/" class="footer-link">Privacy</a>
             </nav>
         </div>
     </footer>
@@ -294,6 +297,7 @@
         const mobileLoginCta = document.getElementById('mobile-login-cta');
 
         function updateLoginCta() {
+            if (!loginCta) return;
             if (isLoggedIn()) {
                 loginCta.innerHTML = '<span class="cta-full">MY DASHBOARD</span><span class="cta-short">DASHBOARD</span>';
                 loginCta.href = '/quizzes/dashboard.html';
@@ -537,5 +541,6 @@
             person_profiles: 'identified_only'
         })
     </script>
+    <script src="/main.js?v=chrome-1" defer></script>
 </body>
 </html>
