@@ -134,14 +134,7 @@ export const QuizResources = Html.component({
         )
       )
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Link", label: "Dashboard", href: "/quizzes/dashboard" },
-              { _tag: "Link", label: "Resources", href: "/quizzes/resources", active: true },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" },
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ] } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.id("loading-section").class("loading-section").attr("hidden", hidden(model.phase === "loading")).children(h.div.class("loading-spinner"), h.p("Loading resources...")),
         h.section.id("resources-section").class("resources-section").attr("hidden", hidden(model.phase === "loaded")).children(
@@ -177,13 +170,7 @@ export const QuizResources = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ])
+      SiteFooter(h)
     )
   }
 })

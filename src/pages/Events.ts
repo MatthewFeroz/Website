@@ -22,21 +22,7 @@ export const Events = Html.component({
   ],
   view: (h) =>
     h.div.class("page").children(
-      Navbar(h, { props: { desktop: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], mobile: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], cta: { href: "#book-event-call", full: "BOOK A FREE CALL", short: "BOOK", mobile: "BOOK A FREE CALL" } } }),
+      Navbar(h, { props: {} }),
       h.main.class("ev-main").children(
         h.section.class("ev-hero").children(
           h.h1("Bring practical AI education to your audience."),
@@ -145,15 +131,7 @@ export const Events = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Privacy Policy", href: "/privacy" },
-              { label: "Terms", href: "/terms" }
-            ])
+      SiteFooter(h)
     )
 })
 

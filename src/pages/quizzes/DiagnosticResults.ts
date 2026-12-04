@@ -129,13 +129,7 @@ export const DiagnosticResults = Html.component({
   view: (h, model) => {
     const results = model.results
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" },
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ] } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.id("loading-section").class("loading-section").attr("hidden", results ? "" : undefined).children(h.div.class("loading-spinner"), h.p("Loading your results...")),
         h.section.id("results-section").class("diagnostic-results").attr("hidden", results ? undefined : "").children(
@@ -218,13 +212,7 @@ export const DiagnosticResults = Html.component({
         },
         onEmit: (event) => event._tag === "LoggedIn" ? M.LoggedIn() : M.ClosedModal()
       }),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ])
+      SiteFooter(h)
     )
   }
 })

@@ -202,13 +202,7 @@ export const Diagnostic = Html.component({
   ],
   view: (h, model) => {
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" },
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ] } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.class("diagnostic-hero").children(
           h.div.class("diagnostic-hero-inner").children(
@@ -423,13 +417,7 @@ export const Diagnostic = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ])
+      SiteFooter(h)
     )
   }
 })

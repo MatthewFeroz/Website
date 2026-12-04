@@ -3,7 +3,6 @@ import { Command, type Component, Head, Mount, Subscription, UiSchema } from "ef
 import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
 import { Navbar } from "../../components/Navbar.ts"
-import { Nav } from "../../components/navLinks.ts"
 import { authChanges, convexToken, getClerk, syncUser } from "../../lib/clerk.ts"
 import { api, convexMutation, convexQuery } from "../../lib/convex.ts"
 import pageCss from "../../styles/pages/course.css?url"
@@ -158,7 +157,6 @@ const CoursePlayer = Mount.makeStream(
     }))
 )
 
-const links = [Nav.link("All Courses", "/courses"), Nav.link("Account", "/account")]
 
 const Model = Schema.Struct({
   phase: Schema.Literals(["loading", "signedOut", "notFound", "failed", "locked", "empty", "ready"]),
@@ -282,7 +280,7 @@ export const Course = Html.component({
     const showCourse = model.phase === "locked" || model.phase === "empty" || model.phase === "ready"
     const hidden = (show: boolean) => show ? undefined : ""
     return h.div.class("page").children(
-      Navbar(h, { props: { desktop: links, mobile: links, authSignOutUrl: "/courses/course" } }),
+      Navbar(h, { props: { authSignOutUrl: "/courses/course" } }),
       h.div.class("course-wrap").children(
         h.div.id("loading").class("center-note").attr("hidden", hidden(model.phase === "loading" || model.phase === "failed"))
           .children(model.phase === "failed" ? "Something went wrong." : "Loading…"),

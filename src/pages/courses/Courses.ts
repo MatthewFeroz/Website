@@ -3,7 +3,6 @@ import { Command, Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { fontAwesome } from "../../components/head.ts"
 import { Navbar } from "../../components/Navbar.ts"
-import { Nav } from "../../components/navLinks.ts"
 import { convexToken, syncUser } from "../../lib/clerk.ts"
 import { api, convexQuery } from "../../lib/convex.ts"
 import { AppRoute } from "../../routes.ts"
@@ -63,7 +62,6 @@ const formatDuration = (seconds: number) => {
   return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`
 }
 
-const links = [Nav.events, Nav.coaching, Nav.courses, Nav.youtube, Nav.newsletter]
 
 export const Courses = Html.component({
   name: "Courses",
@@ -90,7 +88,7 @@ export const Courses = Html.component({
   ],
   view: (h, model) =>
     h.div.class("page").children(
-      Navbar(h, { props: { desktop: links, mobile: [...links, Nav.account], authSignOutUrl: "/courses" } }),
+      Navbar(h, { props: { authSignOutUrl: "/courses" } }),
       h.div.class("courses-wrap").children(
         h.div.class("courses-head").children(
           h.h1("Courses"),

@@ -2,57 +2,26 @@ import { Effect, Queue, Schema, Stream } from "effect"
 import { Mount, UiSchema } from "effect/ui"
 import { Html, HtmlCommand, HtmlHead, HtmlSubscription } from "effect/ui/html"
 import { AuthControls } from "./AuthControls.ts"
-import { TypeformPopup } from "./Typeform.ts"
 
-// The site-wide navbar: desktop links, a "Learning" dropdown, a CTA, and the
-// mobile menu. Every page passes its own link lists, since pages differ in
-// order and in which links they show.
+// The site-wide navbar: the same links, "Learning" dropdown, SPONSORS
+// button and mobile menu on every page.
 
-export const NavLink = Schema.TaggedStruct("Link", {
-  label: Schema.String,
-  href: Schema.String,
-  target: Schema.optional(Schema.String),
-  rel: Schema.optional(Schema.String),
-  active: Schema.optional(Schema.Boolean)
-})
-export const NavDropdown = Schema.TaggedStruct("Dropdown", {
-  label: Schema.String,
-  items: Schema.Array(Schema.Struct({ label: Schema.String, href: Schema.String }))
-})
-export const NavItem = Schema.Union([NavLink, NavDropdown])
-export type NavItem = typeof NavItem.Type
+type NavItem =
+  | { readonly _tag: "Link"; readonly label: string; readonly href: string }
+  | { readonly _tag: "Dropdown"; readonly label: string; readonly items: ReadonlyArray<{ readonly label: string; readonly href: string }> }
 
-export const Typeform = Schema.Struct({ id: Schema.String, medium: Schema.String })
-export type Typeform = typeof Typeform.Type
+const links: ReadonlyArray<NavItem> = [
+  { _tag: "Link", label: "Events", href: "/events" },
+  { _tag: "Link", label: "Coaching", href: "/coaching" },
+  { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
+  { _tag: "Link", label: "Newsletter", href: "/newsletter" }
+]
 
-export const NavCta = Schema.Struct({
-  href: Schema.String,
-  full: Schema.String,
-  short: Schema.String,
-  mobile: Schema.String,
-  target: Schema.optional(Schema.String),
-  rel: Schema.optional(Schema.String),
-  id: Schema.optional(Schema.String),
-  mobileId: Schema.optional(Schema.String),
-  typeform: Schema.optional(Typeform),
-  mobileTypeform: Schema.optional(Typeform),
-  // Instead of following `href`, the button emits `ClickedCta` to the page
-  // (the quiz hub opens its login modal this way).
-  emits: Schema.optional(Schema.Boolean)
-})
-export type NavCta = typeof NavCta.Type
+const cta = { href: "/sponsorship", full: "SPONSORS", short: "SPONSORS", mobile: "SPONSORS" }
 
 export const NavbarProps = Schema.Struct({
-  desktop: Schema.Array(NavItem),
-  // The quiz pages have no hamburger menu: leave `mobile` out for those.
-  mobile: Schema.optional(Schema.Array(NavItem)),
-  cta: Schema.optional(NavCta),
   // The course pages show Clerk sign-in controls; this is where sign-out lands.
-  authSignOutUrl: Schema.optional(Schema.String),
-  // A few legacy pages render the toggle and close buttons without glyphs.
-  glyphs: Schema.optional(Schema.Boolean),
-  // The quiz pages never loaded main.js, so their navbar stays put on scroll.
-  pinned: Schema.optional(Schema.Boolean)
+  authSignOutUrl: Schema.optional(Schema.String)
 })
 export type NavbarProps = typeof NavbarProps.Type
 
@@ -68,13 +37,9 @@ const NavbarMessage = UiSchema.TaggedEnum({
   PressedEscape: {},
   Scrolled: { top: Schema.Number },
   ReachedDesktopWidth: {},
-  Focused: {},
-  ClickedCta: {},
-  ClickedMobileCta: {}
+  Focused: {}
 })
 type NavbarMessage = typeof NavbarMessage.Type
-
-export const NavbarEvents = UiSchema.TaggedEnum({ ClickedCta: {} })
 
 const toggleRef = Html.ref("nav-toggle", "button")
 const dropdownTriggerRef = Html.ref("nav-dropdown-trigger", "button")
@@ -117,8 +82,7 @@ export const Navbar = Html.component({
     hidden: Schema.Boolean,
     lastScroll: Schema.Number
   }),
-  message: NavbarMessage,
-  events: NavbarEvents
+  message: NavbarMessage
 }).make({
   init: () => ({
     hydrated: false,
@@ -137,8 +101,6 @@ export const Navbar = Html.component({
       }),
     ClickedClose: ($) => $.evolve({ menuOpen: false, mobileDropdownOpen: false }),
     ClickedMobileLink: ($) => $.evolve({ menuOpen: false, mobileDropdownOpen: false }),
-    ClickedCta: ($) => $.emit(NavbarEvents.ClickedCta()),
-    ClickedMobileCta: ($) => $.evolve({ menuOpen: false, mobileDropdownOpen: false }).emit(NavbarEvents.ClickedCta()),
     ClickedMobileDropdown: ($) => $.evolve({ mobileDropdownOpen: !$.model.mobileDropdownOpen }),
     ClickedDesktopDropdown: ($) => $.evolve({ dropdownOpen: !$.model.dropdownOpen }),
     ClickedOutsideNavbar: ($) => $.evolve({ menuOpen: false, mobileDropdownOpen: false }),
@@ -165,8 +127,8 @@ export const Navbar = Html.component({
     ReachedDesktopWidth: ($) => $.evolve({ menuOpen: false, mobileDropdownOpen: false }),
     Focused: ($) => $
   },
-  subscriptions: ({ model, props }) => [
-    !props.pinned && HtmlSubscription.onWindow("scroll", ({ top }) => NavbarMessage.Scrolled({ top })),
+  subscriptions: ({ model }) => [
+    HtmlSubscription.onWindow("scroll", ({ top }) => NavbarMessage.Scrolled({ top })),
     (model.menuOpen || model.dropdownOpen) &&
     HtmlSubscription.onDocument("keydown", ({ key }) => key === "Escape" ? NavbarMessage.PressedEscape() : undefined),
     model.menuOpen &&
@@ -175,16 +137,10 @@ export const Navbar = Html.component({
   ],
   head: ({ model }) => [HtmlHead.bodyClass(model.menuOpen ? ["menu-open"] : [])],
   view: (h, model) => {
-    const glyphs = h.props.glyphs ?? true
-    const mobile = h.props.mobile
-    const cta = h.props.cta
-
     const desktopItem = (item: NavItem) => {
       switch (item._tag) {
         case "Link":
-          return h.a.attrs({ href: item.href, target: item.target, rel: item.rel })
-            .class("nav-link", item.active && "nav-link-active")
-            .children(item.label)
+          return h.a.attr("href", item.href).class("nav-link").children(item.label)
         case "Dropdown":
           return h.div.class("nav-dropdown", model.dropdownOpen && "is-open")
             .onMount(OnOutsideClick().pipe(Mount.map(() => NavbarMessage.ClickedOutsideDropdown())))
@@ -203,7 +159,7 @@ export const Navbar = Html.component({
     const mobileItem = (item: NavItem) => {
       switch (item._tag) {
         case "Link":
-          return h.a.attrs({ href: item.href, target: item.target, rel: item.rel }).class("mobile-link")
+          return h.a.attr("href", item.href).class("mobile-link")
             .on("click", NavbarMessage.ClickedMobileLink())
             .children(item.label)
         case "Dropdown":
@@ -231,7 +187,7 @@ export const Navbar = Html.component({
             h.span.class("logo-full").children("MATT FEROZ"),
             h.span.class("logo-short").children("FEROZ")
           ),
-          mobile && h.button.ref(toggleRef).class("nav-toggle")
+          h.button.ref(toggleRef).class("nav-toggle")
             .attrs({
               type: "button",
               "aria-label": model.menuOpen ? "Close menu" : "Open menu",
@@ -239,18 +195,16 @@ export const Navbar = Html.component({
               "aria-controls": "mobile-menu"
             })
             .on("click", NavbarMessage.ClickedToggle())
-            .children(glyphs ? "☰" : ""),
-          h.nav.class("nav-menu").children(...h.props.desktop.map(desktopItem)),
-          h.props.authSignOutUrl !== undefined &&
-            AuthControls(h, { props: { afterSignOutUrl: h.props.authSignOutUrl } }),
-          cta && h.a.attrs({ href: cta.href, target: cta.target, rel: cta.rel, id: cta.id }).class("nav-cta")
-            .on("click", () => cta.emits ? NavbarMessage.ClickedCta() : undefined, { preventDefault: true })
-            .onMount(TypeformPopup(cta.typeform)).children(
+            .children("☰"),
+          h.nav.class("nav-menu").children(...links.map(desktopItem)),
+          h.a.attr("href", cta.href).class("nav-cta").children(
             h.span.class("cta-full").children(cta.full),
             h.span.class("cta-short").children(cta.short)
-          )
+          ),
+          h.props.authSignOutUrl !== undefined &&
+            AuthControls(h, { props: { afterSignOutUrl: h.props.authSignOutUrl } })
         ),
-        mobile && h.div.id("mobile-menu").class("mobile-menu")
+        h.div.id("mobile-menu").class("mobile-menu")
           .attrs({
             hidden: model.hydrated ? undefined : "",
             "aria-hidden": model.hydrated ? ariaBool(!model.menuOpen) : undefined
@@ -259,13 +213,10 @@ export const Navbar = Html.component({
           .children(
             h.button.class("mobile-close").attr("aria-label", "Close menu")
               .on("click", NavbarMessage.ClickedClose())
-              .children(glyphs ? "✕" : ""),
-            ...mobile.map(mobileItem),
-            cta && h.a.attrs({ href: cta.href, target: cta.target, rel: cta.rel, id: cta.mobileId }).class("mobile-cta")
-              .on("click", () => cta.emits ? NavbarMessage.ClickedMobileCta() : NavbarMessage.ClickedMobileLink(), {
-                preventDefault: !!cta.emits
-              })
-              .onMount(TypeformPopup(cta.mobileTypeform))
+              .children("✕"),
+            ...links.map(mobileItem),
+            h.a.attr("href", cta.href).class("mobile-cta")
+              .on("click", NavbarMessage.ClickedMobileLink())
               .children(cta.mobile)
           )
       )

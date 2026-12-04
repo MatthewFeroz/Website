@@ -19,21 +19,7 @@ export const Privacy = Html.component({
   ],
   view: (h) =>
     h.div.class("page").children(
-      Navbar(h, { props: { desktop: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], mobile: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], cta: { href: "https://form.typeform.com/to/VrRYF3dQ", full: "BOOK A FREE CALL", short: "BOOK", mobile: "BOOK A FREE CALL", target: "_blank", rel: "noopener", typeform: { id: "VrRYF3dQ", medium: "site-cta" }, mobileTypeform: { id: "VrRYF3dQ", medium: "site-cta-mobile" } } } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.class("legal-hero").children(
           h.div.class("legal-hero-inner").children(
@@ -94,14 +80,6 @@ export const Privacy = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { label: "Terms & Conditions", href: "/terms" },
-              { label: "Privacy Policy", href: "/privacy" }
-            ])
+      SiteFooter(h)
     )
 })

@@ -2,9 +2,6 @@ import { Schema } from "effect"
 import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { Navbar } from "../components/Navbar.ts"
-import { Nav, subscribeCta } from "../components/navLinks.ts"
-
-const homeLinks = [Nav.youtube, Nav.events, Nav.coaching, Nav.learning, Nav.community, Nav.newsletter]
 
 const external = { target: "_blank", rel: "noopener" }
 
@@ -19,12 +16,12 @@ export const Home = Html.component({
     Head.title("Matt Feroz | I Make Videos About AI"),
     HtmlHead.meta({
       name: "description",
-      content: "Matt Feroz makes videos about AI and builds tools for coding agents, including Heval and DocsHound."
+      content: "Matt Feroz makes videos about AI and builds tools for coding agents, including OpenEval and DocsHound."
     })
   ],
   view: (h) =>
     h.div.class("page").children(
-      Navbar(h, { props: { desktop: homeLinks, mobile: homeLinks, cta: subscribeCta } }),
+      Navbar(h, { props: {} }),
       h.main.class("home-fold").children(
         h.div.class("float-icons").attr("aria-hidden", "true").children(
           h.img.class("float-icon fi-1").attrs({ src: "/images/icons/t3code.png", alt: "", width: "245", height: "245" }),
@@ -38,14 +35,14 @@ export const Home = Html.component({
           h.nav.class("home-links").attr("aria-label", "Things I've built").children(
             h.a.attrs({ href: "https://www.youtube.com/@MattFeroz", ...external }).children("YouTube"),
             " ",
-            h.a.attrs({ href: "https://github.com/MatthewFeroz/heval", ...external }).children("Heval"),
-            " ",
-            h.a.attrs({ href: "https://github.com/MatthewFeroz/docshound", ...external }).children("DocsHound"),
-            " ",
             h.a.attrs({
               href: "https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged",
               ...external
             }).children("T3 Code"),
+            " ",
+            h.a.attrs({ href: "https://github.com/MatthewFeroz/openeval", ...external }).children("OpenEval"),
+            " ",
+            h.a.attrs({ href: "https://github.com/MatthewFeroz/docshound", ...external }).children("DocsHound"),
             " ",
             h.a.attrs({
               href: "https://github.com/omacom/try-omarchy/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged",
@@ -56,6 +53,8 @@ export const Home = Html.component({
       ),
       h.footer.class("home-footer").children(
         h.a.attrs({ href: "https://github.com/MatthewFeroz", ...external }).children("gh"),
+        h.a.attrs({ href: "https://x.com/matt_feroz", ...external, "aria-label": "X" }).children("x"),
+        h.a.attrs({ href: "https://www.linkedin.com/in/matthewferoz/", ...external, "aria-label": "LinkedIn" }).children("in"),
         h.a.attrs({ href: "https://www.instagram.com/mattferoz", ...external }).children("ig"),
         h.a.attr("href", "/sponsorship").children("sponsors")
       )

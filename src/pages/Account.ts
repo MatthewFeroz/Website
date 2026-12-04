@@ -2,10 +2,9 @@ import { Effect, Schema, Stream } from "effect"
 import { Command, Head, Subscription, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { MountUserButton } from "../components/AuthControls.ts"
-import { FooterLinks as F, SiteFooter } from "../components/Footer.ts"
+import { SiteFooter } from "../components/Footer.ts"
 import { fontAwesome } from "../components/head.ts"
 import { Navbar } from "../components/Navbar.ts"
-import { bookCallCta, Nav } from "../components/navLinks.ts"
 import { authChanges, getClerk, syncUser } from "../lib/clerk.ts"
 import pageCss from "../styles/pages/account.css?url"
 
@@ -34,7 +33,6 @@ const SyncAccount = Command.make("SyncAccount", {}, () =>
 const OpenSignIn = Command.make("OpenSignIn", {}, () =>
   getClerk.pipe(Effect.tap((clerk) => Effect.sync(() => clerk.openSignIn({}))), Effect.ignore))
 
-const links = [Nav.events, Nav.coaching, Nav.learning, Nav.community, Nav.youtube, Nav.newsletter]
 
 export const Account = Html.component({
   name: "Account",
@@ -77,7 +75,7 @@ export const Account = Html.component({
   view: (h, model) => {
     const hidden = (show: boolean) => show ? undefined : ""
     return h.div.class("page").children(
-      Navbar(h, { props: { desktop: links, mobile: links, cta: bookCallCta("site-cta") } }),
+      Navbar(h, { props: {} }),
       h.section.class("account-section").children(
         h.div.class("account-card").children(
           h.div.id("account-loading").attr("hidden", hidden(model.phase === "loading" || model.phase === "failed")).children(
@@ -123,7 +121,7 @@ export const Account = Html.component({
           )
         )
       ),
-      SiteFooter(h, [F.sponsorship, F.youtube, F.instagram, F.newsletter, F.community, F.termsAndConditions, F.privacy])
+      SiteFooter(h)
     )
   }
 })

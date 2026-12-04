@@ -1,6 +1,8 @@
 import { Schema } from "effect"
 import { Command, Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
+import { Navbar } from "../../components/Navbar.ts"
+import { SiteFooter } from "../../components/Footer.ts"
 import { AppNavigation, ReplaceLocation } from "../../lib/browser.ts"
 import { env } from "../../lib/env.ts"
 import { liveSearch } from "../../lib/search.ts"
@@ -39,9 +41,11 @@ export const NewsletterConfirm = Html.component({
   ],
   view: (h) =>
     h.div.class("page").children(
+      Navbar(h, { props: {} }),
       h.main.class("nl-confirm").children(
         h.h1("Confirming your subscription…"),
         h.p.id("nl-confirm-status").children("One moment while we verify your link.")
-      )
+      ),
+      SiteFooter(h)
     )
 })

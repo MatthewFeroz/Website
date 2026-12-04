@@ -143,17 +143,7 @@ export const PlatformSuccess = Html.component({
   view: (h, model) => {
     const shown = (state: typeof model.state) => model.state !== state && "hidden"
     return h.div.class("page").children(
-      Navbar(h, { props: { desktop: [
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Instagram", href: "https://www.instagram.com/alivecomp/", target: "_blank" },
-              { _tag: "Link", label: "Contact", href: "/contact" }
-            ], mobile: [
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Instagram", href: "https://www.instagram.com/alivecomp/", target: "_blank" },
-              { _tag: "Link", label: "Contact", href: "/contact" }
-            ], cta: { href: "https://form.typeform.com/to/VrRYF3dQ", full: "BOOK A FREE CALL", short: "BOOK", mobile: "BOOK A FREE CALL", target: "_blank", rel: "noopener", typeform: { id: "VrRYF3dQ", medium: "site-cta" }, mobileTypeform: { id: "VrRYF3dQ", medium: "site-cta-mobile" } }, glyphs: false } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.class("hero").attr("style", "min-height: 60vh; display: flex; align-items: center;").children(
           h.div.class("hero-inner").attr("style", "width: 100%;").children(
@@ -230,14 +220,7 @@ export const PlatformSuccess = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/alivecomp/", target: "_blank" },
-              { label: "Contact", href: "/contact" },
-              { label: "Terms & Conditions", href: "/terms" },
-              { label: "Privacy Policy", href: "/privacy" }
-            ])
+      SiteFooter(h)
     )
   }
 })

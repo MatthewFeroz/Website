@@ -1,7 +1,7 @@
 import { Effect, Schema } from "effect"
 import { Command, Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
-import { Navbar, type NavCta } from "../../components/Navbar.ts"
+import { Navbar } from "../../components/Navbar.ts"
 import { SiteFooter } from "../../components/Footer.ts"
 import { AppNavigation } from "../../lib/browser.ts"
 import { api, convexQuery } from "../../lib/convex.ts"
@@ -22,31 +22,11 @@ const M = UiSchema.TaggedEnum({
   ReadLogin: { loggedIn: Schema.Boolean },
   LoadedQuizzes: { quizzes: Schema.Array(QuizSummary) },
   FailedQuizzes: {},
-  ClickedLogin: {},
   ClickedReturningLogin: {},
   ClickedStartQuiz: { quizId: Schema.String },
   LoggedIn: {},
   ClosedModal: {}
 })
-
-// The CTA opens the access-code modal until someone is logged in.
-const loginCta: NavCta = {
-  href: "#",
-  full: "MEMBER LOGIN",
-  short: "LOGIN",
-  mobile: "MEMBER LOGIN",
-  id: "login-cta",
-  mobileId: "mobile-login-cta",
-  emits: true
-}
-const dashboardCta: NavCta = {
-  href: "/quizzes/dashboard",
-  full: "MY DASHBOARD",
-  short: "DASHBOARD",
-  mobile: "MY DASHBOARD",
-  id: "login-cta",
-  mobileId: "mobile-login-cta"
-}
 
 // localStorage is read here, after hydration, so the prerender stays logged out.
 const ReadLogin = Command.make("ReadLogin", {}, () =>
@@ -100,7 +80,6 @@ export const Quizzes = Html.component({
     ReadLogin: ($, { loggedIn }) => $.evolve({ loggedIn }),
     LoadedQuizzes: ($, { quizzes }) => $.evolve({ phase: "loaded", quizzes }),
     FailedQuizzes: ($) => $.evolve({ phase: "failed" }),
-    ClickedLogin: ($) => $.evolve({ modalOpen: true }),
     ClickedReturningLogin: ($) =>
       $.model.loggedIn
         ? $.run(AppNavigation.QuizDashboard.push().pipe(Command.asNoop))
@@ -127,23 +106,7 @@ export const Quizzes = Html.component({
   view: (h, model) => {
     const hidden = (show: boolean) => show ? undefined : ""
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], mobile: [
-              { _tag: "Link", label: "Events", href: "/events" },
-              { _tag: "Link", label: "Coaching", href: "/coaching" },
-              { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
-              { _tag: "Link", label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { _tag: "Link", label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { _tag: "Link", label: "Newsletter", href: "/newsletter" }
-            ], cta: model.loggedIn ? dashboardCta : loginCta },
-        onEmit: { ClickedCta: () => M.ClickedLogin() }
-      }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.class("learning-hero").children(
           h.div.class("learning-hero-inner").children(
@@ -270,15 +233,7 @@ export const Quizzes = Html.component({
         },
         onEmit: { LoggedIn: () => M.LoggedIn(), Closed: () => M.ClosedModal() }
       }),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Instagram", href: "https://www.instagram.com/mattferoz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" },
-              { label: "Terms & Conditions", href: "/terms" },
-              { label: "Privacy Policy", href: "/privacy" }
-            ])
+      SiteFooter(h)
     )
   }
 })

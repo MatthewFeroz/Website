@@ -261,10 +261,7 @@ export const Quiz = Html.component({
     const results: Results | null = model.results
     const hidden = (show: boolean) => show ? undefined : ""
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Dashboard", href: "/quizzes/dashboard" },
-              { _tag: "Link", label: "Resources", href: "/quizzes/resources" }
-            ] } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.id("loading-section").class("loading-section").attr("hidden", hidden(model.phase === "loading"))
           .children(h.div.class("loading-spinner"), h.p("Loading quiz...")),
@@ -374,12 +371,7 @@ export const Quiz = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ])
+      SiteFooter(h)
     )
   }
 })

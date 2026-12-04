@@ -240,9 +240,7 @@ export const DiagnosticQuiz = Html.component({
     const answered = Object.keys(model.answers).length
     const sectionStart = question ? model.questions.findIndex((q) => q.sectionIndex === question.sectionIndex) : 0
     return h.div.class("page").children(
-      Navbar(h, { props: { pinned: true, desktop: [
-              { _tag: "Link", label: "Back to Overview", href: "/quizzes/diagnostic" }
-            ] } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.id("loading-section").class("loading-section").attr("hidden", model.phase === "ready" ? "" : undefined).children(h.div.class("loading-spinner"), h.p("Loading diagnostic quiz...")),
         h.section.id("quiz-section").class("quiz-container").attr("hidden", model.phase === "ready" ? undefined : "").children(
@@ -309,12 +307,7 @@ export const DiagnosticQuiz = Html.component({
           )
         )
       ),
-      SiteFooter(h, [
-              { label: "Sponsorship", href: "/sponsorship" },
-              { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", target: "_blank" },
-              { label: "Newsletter", href: "/newsletter" },
-              { label: "Community", href: "https://www.skool.com/feroz-academy-1644", target: "_blank", rel: "noopener" }
-            ])
+      SiteFooter(h)
     )
   }
 })

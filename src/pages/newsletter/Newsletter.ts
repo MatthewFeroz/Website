@@ -1,11 +1,10 @@
 import { Effect, Schema, Stream } from "effect"
 import { Command, Component, Head, Mount, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
-import { FooterLinks as F, SiteFooter } from "../../components/Footer.ts"
+import { SiteFooter } from "../../components/Footer.ts"
 import { fontAwesome } from "../../components/head.ts"
 import { OnImageError } from "../../components/ImageError.ts"
 import { Navbar } from "../../components/Navbar.ts"
-import { bookCallCta, Nav } from "../../components/navLinks.ts"
 import { CaptureEvent } from "../../lib/analytics.ts"
 import { AppNavigation, storage } from "../../lib/browser.ts"
 import { env } from "../../lib/env.ts"
@@ -170,7 +169,6 @@ const formatDate = (pubDate: string) =>
 const excerpt = (description: string) =>
   description.length > 160 ? description.slice(0, 160).trim() + "…" : description
 
-const links = [Nav.events, Nav.coaching, Nav.learning, Nav.community, Nav.youtube, Nav.newsletter]
 
 const Model = Schema.Struct({
   banner: Schema.NullOr(Banner),
@@ -287,7 +285,7 @@ export const Newsletter = Html.component({
   view: (h, model) => {
     const show = (visible: boolean) => visible ? undefined : "display:none;"
     return h.div.class("page").children(
-      Navbar(h, { props: { desktop: links, mobile: links, cta: bookCallCta("site-cta") } }),
+      Navbar(h, { props: {} }),
       h.main(
         h.section.class("nl-hero").children(
           h.h1("Find your next AI event."),
@@ -385,7 +383,7 @@ export const Newsletter = Html.component({
           )
         )
       ),
-      SiteFooter(h, [F.sponsorship, F.youtube, F.instagram, F.newsletter, F.community, F.termsAndConditions, F.privacy])
+      SiteFooter(h)
     )
   }
 })
