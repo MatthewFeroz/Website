@@ -1981,7 +1981,6 @@ main.sponsorship-page > .sponsor-article {
 main.home-fold {
   --avail: calc(100svh - 110px);
   flex: 1 0 auto;
-  min-height: calc(100svh - var(--navbar-height));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2091,6 +2090,27 @@ main.home-fold > .home-intro {
 .home-links a:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+.home-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.9rem var(--space-lg) 1.1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.home-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.home-footer a:hover {
+  color: var(--white);
 }
 
 @media (max-width: 900px) {
