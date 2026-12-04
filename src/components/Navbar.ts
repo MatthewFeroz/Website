@@ -179,6 +179,11 @@ export const Navbar = Html.component({
       }
     }
 
+    const ctaLink = h.a.attr("href", cta.href).class("nav-cta").children(
+      h.span.class("cta-full").children(cta.full),
+      h.span.class("cta-short").children(cta.short)
+    )
+
     return h.header.class("navbar", model.hidden && "navbar-hidden")
       .onMount(OnOutsideClick().pipe(Mount.map(() => NavbarMessage.ClickedOutsideNavbar())))
       .children(
@@ -197,12 +202,14 @@ export const Navbar = Html.component({
             .on("click", NavbarMessage.ClickedToggle())
             .children("☰"),
           h.nav.class("nav-menu").children(...links.map(desktopItem)),
-          h.a.attr("href", cta.href).class("nav-cta").children(
-            h.span.class("cta-full").children(cta.full),
-            h.span.class("cta-short").children(cta.short)
-          ),
-          h.props.authSignOutUrl !== undefined &&
-            AuthControls(h, { props: { afterSignOutUrl: h.props.authSignOutUrl } })
+          // The header is a three-column grid on desktop, so the sign-in
+          // slot shares the button's column instead of wrapping to a new row.
+          h.props.authSignOutUrl === undefined
+            ? ctaLink
+            : h.div.class("nav-actions").children(
+              ctaLink,
+              AuthControls(h, { props: { afterSignOutUrl: h.props.authSignOutUrl } })
+            )
         ),
         h.div.id("mobile-menu").class("mobile-menu")
           .attrs({
