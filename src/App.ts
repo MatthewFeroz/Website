@@ -15,6 +15,7 @@ import { Resume } from "./pages/Resume.ts"
 import { Roadmap } from "./pages/Roadmap.ts"
 import { Sponsorship } from "./pages/Sponsorship.ts"
 import { Terms } from "./pages/Terms.ts"
+import { T3Code } from "./pages/t3code/T3Code.ts"
 import { Course } from "./pages/courses/Course.ts"
 import { Courses } from "./pages/courses/Courses.ts"
 import { CoursesAdmin } from "./pages/courses/CoursesAdmin.ts"
@@ -31,7 +32,12 @@ import { QuizResources } from "./pages/quizzes/QuizResources.ts"
 import { Quizzes } from "./pages/quizzes/Quizzes.ts"
 import { Home } from "./pages/Home.ts"
 import { NotFound } from "./pages/NotFound.ts"
+import { SITE_URL } from "./lib/site.ts"
 import { AppRoute } from "./routes.ts"
+
+// No canonical for the 404 page, or for pages whose content depends on the
+// query string (each course and quiz is its own page).
+const noCanonical: ReadonlySet<AppRoute["_tag"]> = new Set(["NotFound", "Course", "Quiz"])
 
 const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } })
 
@@ -48,7 +54,14 @@ export const App = Html.component({
   subscriptions: ({ model }) => [
     Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route }))
   ],
-  head: () => [HtmlHead.lang("en")],
+  // Every page gets a canonical URL on the production origin, without the
+  // query string. A page that sets its own canonical overrides this one.
+  head: ({ model: { route } }) => [
+    HtmlHead.lang("en"),
+    ...(noCanonical.has(route._tag)
+      ? []
+      : [HtmlHead.link({ rel: "canonical", href: SITE_URL + AppRoute.printPath(route) })])
+  ],
   view: (h, { route }) => {
     const key = AppRoute.printPath(route)
     return AppRoute.match(route, {
@@ -75,6 +88,7 @@ export const App = Html.component({
       Resume: () => Resume(h, { key }),
       Roadmap: () => Roadmap(h, { key }),
       Sponsorship: () => Sponsorship(h, { key }),
+      T3Code: () => T3Code(h, { key }),
       Quizzes: () => Quizzes(h, { key }),
       Quiz: (route) => Quiz(h, { key, props: { id: route.search.id ?? null } }),
       QuizDashboard: () => QuizDashboard(h, { key }),

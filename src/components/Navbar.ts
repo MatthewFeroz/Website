@@ -13,7 +13,10 @@ type NavItem =
 const links: ReadonlyArray<NavItem> = [
   { _tag: "Link", label: "Events", href: "/events" },
   { _tag: "Link", label: "Coaching", href: "/coaching" },
-  { _tag: "Dropdown", label: "Learning", items: [{ label: "100 Hours Back AI Roadmap", href: "/roadmap" }] },
+  { _tag: "Dropdown", label: "Learning", items: [
+    { label: "100 Hours Back AI Roadmap", href: "/roadmap" },
+    { label: "T3 Code Tutorials", href: "/t3-code" }
+  ] },
   { _tag: "Link", label: "Newsletter", href: "/newsletter" }
 ]
 
