@@ -6,7 +6,7 @@
 
 - [T3 Code Tutorials](https://matthewferoz.com/t3-code): How to install and set up T3 Code, everyday t3 commands, fixes for common problems, and a written guide to each of Matt's T3 Code videos.
 - [Matt's merged T3 Code pull requests](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged)
-- [Official T3 Code docs](https://github.com/pingdotgg/t3code/blob/main/docs/README.md)
+- [Official T3 Code docs](https://t3.codes/docs)
 
 ## About Matt
 

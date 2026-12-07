@@ -1,5 +1,5 @@
 // Everything the /t3-code page says. The setup guide and fixes follow the
-// T3 Code user docs (github.com/pingdotgg/t3code/tree/main/docs/user); the
+// official T3 Code docs (t3.codes/docs, built from docs/user in pingdotgg/t3code); the
 // video notes follow each video's captions. Re-check both when T3 Code ships
 // big changes, and bump `checkedOn`.
 

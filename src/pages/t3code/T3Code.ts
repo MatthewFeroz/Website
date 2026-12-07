@@ -204,7 +204,9 @@ export const T3Code = Html.component({
         h.section.class("t3-section").attr("id", "setup").children(
           h.h2("How to set up T3 Code"),
           h.p.class("t3-section-intro").children(
-            "This takes about five minutes if you already use Claude Code or Codex. T3 Code runs on macOS, Windows and Linux, with apps for iOS and Android."
+            "This takes about five minutes if you already use Claude Code or Codex. T3 Code runs on macOS, Windows and Linux, with apps for iOS and Android. The ",
+            h.a.attrs({ href: "https://t3.codes/docs/install", ...external }).children("official install guide"),
+            " covers nightly builds, WSL, NixOS and every supported agent."
           ),
           h.ol.class("t3-steps").children(
             ...setupSteps.map((step) =>
@@ -236,7 +238,7 @@ export const T3Code = Html.component({
           ),
           h.p.class("t3-section-intro").children(
             "Still stuck? The ",
-            h.a.attrs({ href: "https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md", ...external }).children("official FAQ"),
+            h.a.attrs({ href: "https://t3.codes/docs/faq", ...external }).children("official FAQ"),
             " and the ",
             h.a.attrs({ href: "https://discord.gg/jn4EGJjrvv", ...external }).children("T3 Code Discord"),
             " are the next places to look."
