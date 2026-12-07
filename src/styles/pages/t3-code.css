@@ -89,12 +89,15 @@
 
 /* Setup steps */
 
+/* minmax(0, 1fr) lets a long command scroll inside its block instead of
+   widening the whole grid on phones. */
 .t3-steps {
   counter-reset: t3-step;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
 }
 
@@ -144,6 +147,7 @@
 
 .t3-commands {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
   margin-top: var(--space-md);
 }
@@ -179,6 +183,7 @@
 
 .t3-fixes {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
   margin-bottom: var(--space-lg);
 }

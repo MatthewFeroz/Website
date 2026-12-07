@@ -92,7 +92,6 @@ const structuredData = HtmlHead.jsonLd({
           thumbnailUrl: thumbnailUrl(video.id),
           uploadDate: video.published.iso,
           duration: isoDuration(video.seconds),
-          contentUrl: youtubeUrl(video.id),
           embedUrl: `https://www.youtube.com/embed/${video.id}`,
           creator: personRef
         }

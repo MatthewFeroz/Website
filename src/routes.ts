@@ -56,7 +56,7 @@ export const prerenderPaths: ReadonlyArray<string> = [
 // a query string, and confirmation or result screens.
 const notInSitemap: ReadonlySet<string> = new Set([
   "/account", "/courses/course", "/courses/admin", "/newsletter/confirm", "/platform/success",
-  "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
+  "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
   "/404-not-found"
 ])
 

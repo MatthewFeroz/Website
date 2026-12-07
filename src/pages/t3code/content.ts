@@ -58,7 +58,7 @@ export const setupSteps: ReadonlyArray<SetupStep> = [
   {
     title: "Choose how much the agent can do alone",
     text:
-      "New threads start in Full access, so the agent runs commands and edits files without asking. Switch to Supervised if you want to approve every command and edit, or Auto to let the agent's own review decide. Change it per thread with Cmd+Shift+A (Ctrl+Shift+A on Windows and Linux), and set the default in Settings → Threads."
+      "New threads start in Full access unless a project or your admin says otherwise, so the agent runs commands and edits files without asking. Switch to Supervised to approve commands and file changes yourself, though some read-only actions still go through, or Auto to let the agent's own review decide. Change it per thread with Cmd+Shift+A (Ctrl+Shift+A on Windows and Linux), and set the default in Settings → Threads."
   },
   {
     title: "Connect your phone",
@@ -98,13 +98,13 @@ export const fixes: ReadonlyArray<Fix> = [
   {
     problem: "A working agent times out during the provider check",
     answer:
-      "Give the check more time. Set the probe timeout for that agent in the server's environment, in milliseconds, and restart. Each agent has its own variable, such as T3CODE_CODEX_PROBE_TIMEOUT_MS for Codex.",
+      "Give the check more time. Set the probe timeout for that agent in the server's environment, in milliseconds, and restart. Each agent has its own variable, such as T3CODE_CODEX_PROBE_TIMEOUT_MS for Codex. This example is for macOS and Linux shells. In PowerShell, set $env:T3CODE_CLAUDE_PROBE_TIMEOUT_MS = 60000 first, then run t3 serve.",
     command: "T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve"
   },
   {
     problem: "The app says my server or agent is out of date",
     answer:
-      "Click Update at the bottom of the sidebar. It updates outdated agents, servers and the desktop app in one go. On a server you manage yourself, run t3 update there.",
+      "Click Update at the bottom of the sidebar. It updates outdated agents, servers and the desktop app in one go. If you installed the t3 command on a server, run t3 update there. If you started it with npx, restart it with npx t3@latest. Homebrew, AUR and Nix installs update through the package manager.",
     command: "t3 update"
   },
   {
@@ -168,6 +168,7 @@ export interface Video {
   readonly id: string
   readonly title: string
   readonly kind: VideoKind
+  // Publish time from YouTube, in UTC.
   readonly published: { readonly iso: string; readonly label: string }
   readonly seconds: number
   readonly summary: string
@@ -182,7 +183,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "3BlbClxHS5Y",
     title: "T3 Code is getting out of hand",
     kind: "walkthrough",
-    published: { iso: "2026-12-02", label: "Dec 2, 2026" },
+    published: { iso: "2026-12-02T07:46:54Z", label: "Dec 2, 2026" },
     seconds: 1708,
     summary:
       "Part 1 of my T3 Code iceberg series. I rank the features most people touch first, from S tier down to D tier, and show each one working.",
@@ -199,10 +200,10 @@ export const videos: ReadonlyArray<Video> = [
     tryIt: {
       heading: "Try it",
       steps: [
-        "Type @ in the composer and pick a file to attach it, or a model like @opus to send the task there.",
+        "Type @ in the composer to reference a file, or a model like @opus. A model reference tells the agent which model to hand work to, and the thread keeps its own model.",
         "Type # to pick one of your pull requests. Cmd-click the reference to open the PR.",
         "Open Usage from the sidebar, or press Cmd+U (Ctrl+U on Windows and Linux).",
-        "Pick a transcription model in Settings → Voice, then press Cmd+Shift+D (Ctrl+Shift+D) to dictate.",
+        "Choose where audio goes in Settings → Voice → Transcribe with, then press Cmd+Shift+D (Ctrl+Shift+D on Windows and Linux) to dictate.",
         "Choose whether follow-ups queue or steer by default in Settings → Chat → Follow-up behavior."
       ]
     },
@@ -213,7 +214,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "D1E44MRofVg",
     title: "T3 Code V2 changes EVERYTHING",
     kind: "walkthrough",
-    published: { iso: "2026-10-09", label: "Oct 9, 2026" },
+    published: { iso: "2026-10-09T18:35:23Z", label: "Oct 9, 2026" },
     seconds: 1219,
     summary:
       "A walkthrough of Orchestrator V2. I hand a thread from one agent to another, add providers, have Claude spawn Codex subagents, and set agents to wake up when something changes.",
@@ -240,7 +241,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "TGEtkQCvnM8",
     title: "Theo's Codex clone is still good?",
     kind: "walkthrough",
-    published: { iso: "2026-09-01", label: "Sep 1, 2026" },
+    published: { iso: "2026-09-01T19:14:23Z", label: "Sep 1, 2026" },
     seconds: 655,
     summary:
       "A follow-up a month after my first T3 Code video. I cover themes, running a remote server from my phone, the in-app browser, the pull request view and the Usage tab.",
@@ -255,7 +256,7 @@ export const videos: ReadonlyArray<Video> = [
     tryIt: {
       heading: "Fixes from this video",
       steps: [
-        "If the app says a remote server needs an update, click Update server in Settings → Environments, or run t3 update on that machine.",
+        "If the app says a remote server needs an update, click Update server in Settings → Environments.",
         "Browser annotations only reach the agent once you send the message.",
         "Before you contribute, read CONTRIBUTING.md in the T3 Code repo."
       ]
@@ -265,7 +266,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "TsE7IGgCrTY",
     title: "Theo's Codex clone is actually good??",
     kind: "walkthrough",
-    published: { iso: "2026-08-02", label: "Aug 2, 2026" },
+    published: { iso: "2026-08-02T18:15:15Z", label: "Aug 2, 2026" },
     seconds: 953,
     summary:
       "My first T3 Code video. A tour of the sidebar, the panels and the composer settings, ending with three agents working at once across my laptop and a VPS.",
@@ -292,7 +293,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "QgnZksrabIs",
     title: "I Maintain T3 Code. Please Stop Shipping AI Slop.",
     kind: "conversation",
-    published: { iso: "2026-11-09", label: "Nov 9, 2026" },
+    published: { iso: "2026-11-09T04:19:00Z", label: "Nov 9, 2026" },
     seconds: 1244,
     summary:
       "What I look for as a maintainer when an agent wrote your pull request, and the rules in T3 Code's AGENTS.md that keep PRs mergeable.",
@@ -319,7 +320,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "vMFIegBs9iE",
     title: "This Guy Is Secretly Carrying T3 Code",
     kind: "conversation",
-    published: { iso: "2026-11-18", label: "Nov 18, 2026" },
+    published: { iso: "2026-11-18T06:44:54Z", label: "Nov 18, 2026" },
     seconds: 2926,
     summary:
       "An interview with Wout, a contributor from Belgium who built the themes system and the Pi integration.",
@@ -337,7 +338,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "3kGtWvHJB0s",
     title: "Why T3 Code is suddenly everywhere",
     kind: "conversation",
-    published: { iso: "2026-11-09", label: "Nov 9, 2026" },
+    published: { iso: "2026-11-09T14:00:35Z", label: "Nov 9, 2026" },
     seconds: 1377,
     summary:
       "Dara and I go through what shipped after V2. Agents that work across machines, shared threads, and GitHub inside the app.",
@@ -354,7 +355,7 @@ export const videos: ReadonlyArray<Video> = [
       heading: "Try it",
       steps: [
         "To let agents work across machines, turn on Settings → Labs → Linked environments on both, then link them from Settings → Environments.",
-        "To let someone into one thread, turn on Settings → Labs → Guest links on the host and share that thread."
+        "To let someone into one thread, link the host to T3 Connect, turn on Settings → Labs → Guest links there, and share that thread. The host has to stay online while they use it."
       ]
     }
   },
@@ -362,7 +363,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "3X1SO0SFdOY",
     title: "How we accidentally became T3 Code maintainers",
     kind: "conversation",
-    published: { iso: "2026-10-14", label: "Oct 14, 2026" },
+    published: { iso: "2026-10-14T07:47:14Z", label: "Oct 14, 2026" },
     seconds: 1748,
     summary:
       "Dara and I talk about how we went from filing bugs to maintaining T3 Code, and how we write PRs that get merged.",
@@ -388,7 +389,7 @@ export const videos: ReadonlyArray<Video> = [
     id: "8h0ASznF390",
     title: "T3 Code V2 has changed EVERYTHING",
     kind: "conversation",
-    published: { iso: "2026-10-06", label: "Oct 6, 2026" },
+    published: { iso: "2026-10-06T20:15:12Z", label: "Oct 6, 2026" },
     seconds: 1202,
     summary:
       "Dara and I talk about how Orchestrator V2 changed the way we work. There's no demo here. For that, watch \"T3 Code V2 changes EVERYTHING\" above.",
