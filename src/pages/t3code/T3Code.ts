@@ -230,7 +230,7 @@ export const T3Code = Html.component({
               h.div.class("t3-fix").children(
                 h.h3(fix.problem),
                 h.p(fix.answer),
-                ...(fix.command ? [codeBlock(h, fix.command)] : [])
+                ...(fix.commands ? [commandList(h, fix.commands)] : [])
               )
             )
           ),

@@ -81,7 +81,7 @@ export const cliCommands: ReadonlyArray<Command> = [
 export interface Fix {
   readonly problem: string
   readonly answer: string
-  readonly command?: string
+  readonly commands?: ReadonlyArray<Command>
 }
 
 export const fixes: ReadonlyArray<Fix> = [
@@ -93,25 +93,28 @@ export const fixes: ReadonlyArray<Fix> = [
   {
     problem: "t3 says a server is already running",
     answer: "Connect to the one that's running with t3 pair, or start a second one with its own --base-dir.",
-    command: "t3 pair"
+    commands: [{ label: "Pair with the running server", code: "t3 pair" }]
   },
   {
     problem: "A working agent times out during the provider check",
     answer:
-      "Give the check more time. Set the probe timeout for that agent in the server's environment, in milliseconds, and restart. Each agent has its own variable, such as T3CODE_CODEX_PROBE_TIMEOUT_MS for Codex. This example is for macOS and Linux shells. In PowerShell, set $env:T3CODE_CLAUDE_PROBE_TIMEOUT_MS = 60000 first, then run t3 serve.",
-    command: "T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve"
+      "Give the check more time. Set the probe timeout for that agent in the server's environment, in milliseconds, and restart. Each agent has its own variable, such as T3CODE_CODEX_PROBE_TIMEOUT_MS for Codex. Here's Claude with a 60-second timeout.",
+    commands: [
+      { label: "macOS and Linux", code: "T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve" },
+      { label: "Windows PowerShell", code: "$env:T3CODE_CLAUDE_PROBE_TIMEOUT_MS = \"60000\"; t3 serve" }
+    ]
   },
   {
     problem: "The app says my server or agent is out of date",
     answer:
-      "Click Update at the bottom of the sidebar. It updates outdated agents, servers and the desktop app in one go. If you installed the t3 command on a server, run t3 update there. If you started it with npx, restart it with npx t3@latest. Homebrew, AUR and Nix installs update through the package manager.",
-    command: "t3 update"
+      "Click Update at the bottom of the sidebar. It updates outdated agents, servers and the desktop app in one go. If you installed the t3 command on a server, run t3 update there. If you started it with npx, stop it and start it again with npx t3@latest and the same flags as before. AUR and Nix installs update through the package manager.",
+    commands: [{ label: "Installed t3 command", code: "t3 update" }]
   },
   {
     problem: "T3 Connect keeps disconnecting",
     answer:
       "Open Settings → Environments, pick the machine and choose Details. The first check that failed names the cause. On the host itself, t3 connect status shows the same thing. Tailscale works as a direct fallback.",
-    command: "t3 connect status"
+    commands: [{ label: "On the host", code: "t3 connect status" }]
   },
   {
     problem: "My Claude limit drains faster than in Claude Code",
@@ -256,7 +259,7 @@ export const videos: ReadonlyArray<Video> = [
     tryIt: {
       heading: "Fixes from this video",
       steps: [
-        "If the app says a remote server needs an update, click Update server in Settings → Environments.",
+        "If the app says a remote server needs an update, open Settings → Environments. Servers running as a background service or in the desktop app get an Update server button. For one you installed by hand, update it on that machine the way you installed it.",
         "Browser annotations only reach the agent once you send the message.",
         "Before you contribute, read CONTRIBUTING.md in the T3 Code repo."
       ]

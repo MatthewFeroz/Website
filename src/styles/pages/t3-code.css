@@ -141,6 +141,7 @@
 .t3-fix p {
   margin: 0;
   color: #cbd5e1;
+  overflow-wrap: anywhere;
 }
 
 /* Commands */
@@ -173,10 +174,6 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: #f2f2f2;
   white-space: pre;
-}
-
-.t3-fix .t3-code-block {
-  margin-top: var(--space-sm);
 }
 
 /* Fixes and FAQ */
