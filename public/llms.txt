@@ -8,6 +8,17 @@
 - [Matt's merged T3 Code pull requests](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged)
 - [Official T3 Code docs](https://t3.codes/docs)
 
+## Articles
+
+Written versions of Matt's most-watched videos, each with the video embedded.
+
+- [All articles](https://matthewferoz.com/articles)
+- [How to Stop Your AI Coding Agent From Shipping Slop](https://matthewferoz.com/articles/stop-shipping-ai-slop): A T3 Code maintainer's rules for AI-assisted pull requests.
+- [T3 Code Features Ranked by a Maintainer](https://matthewferoz.com/articles/t3-code-features-tier-list): T3 Code's core features, from multi-agent orchestration to T3 Connect, ranked S to D tier.
+- [How to Pass Context Between AI Coding Agents With T3 Code](https://matthewferoz.com/articles/t3-code-orchestrator-v2): Orchestrator V2, moving a conversation from Claude Code to Codex, and cross-harness subagents.
+- [What Is T3 Code? The Best New Features](https://matthewferoz.com/articles/t3-code-new-features): Remote and phone access, the built-in browser, PR review and the usage dashboard.
+- [Do Claude Models Need Claude Code? The Harness Tax Explained](https://matthewferoz.com/articles/harness-tax-claude-code): What Arena's HarnessTax study found and when to use Claude Code, Codex or Pi.
+
 ## About Matt
 
 - [Home](https://matthewferoz.com/): Links to Matt's YouTube channel and the projects he builds.
