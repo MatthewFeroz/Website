@@ -72,6 +72,7 @@ export const Home = Html.component({
         h.a.attrs({ href: "https://x.com/matt_feroz", ...external, "aria-label": "X" }).children("x"),
         h.a.attrs({ href: "https://www.linkedin.com/in/matthewferoz/", ...external, "aria-label": "LinkedIn" }).children("in"),
         h.a.attrs({ href: "https://www.instagram.com/mattferoz", ...external }).children("ig"),
+        h.a.attr("href", "/about").children("about"),
         h.a.attr("href", "/sponsorship").children("sponsors")
       )
     )

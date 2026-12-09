@@ -1,6 +1,7 @@
 import type { Html } from "effect/ui/html"
 
 const links: ReadonlyArray<{ readonly label: string; readonly href: string; readonly external?: true }> = [
+  { label: "About", href: "/about" },
   { label: "Sponsorship", href: "/sponsorship" },
   { label: "YouTube", href: "https://www.youtube.com/@MattFeroz", external: true },
   { label: "X", href: "https://x.com/matt_feroz", external: true },

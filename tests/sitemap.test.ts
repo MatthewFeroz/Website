@@ -20,6 +20,7 @@ describe("sitemap", () => {
   test("includes public pages and the T3 Code page, and leaves out private ones", () => {
     expect(sitemapPaths).toContain("/")
     expect(sitemapPaths).toContain("/t3-code")
+    expect(sitemapPaths).toContain("/about")
     for (const path of ["/account", "/courses/admin", "/quizzes/dashboard", "/quizzes/resources", "/404-not-found"]) {
       expect(sitemapPaths).not.toContain(path)
     }
