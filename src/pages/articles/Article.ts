@@ -5,11 +5,9 @@ import { type Article as ArticleData, type Block, articlePath, findArticle } fro
 import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { fontAwesome } from "../../components/head.ts"
+import { SITE_URL as SITE, personRef as author } from "../../lib/site.ts"
 import pageCss from "../../styles/pages/articles.css?url"
 import { NotFound } from "../NotFound.ts"
-
-const SITE = "https://matthewferoz.com"
-const author = { "@type": "Person", name: "Matt Feroz", url: `${SITE}/` } as const
 
 // `[label](url)` becomes a link and `` `x` `` becomes code; see articles/types.ts.
 export const inline = <M>(h: Html.H<M>, text: string) =>

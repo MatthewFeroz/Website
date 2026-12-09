@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import { sitemapXml } from "../lib/sitemap"
 import { SITE_URL } from "../src/lib/site"
-import { prerenderPaths, sitemapPaths } from "../src/routes"
+import { articlePath, articles } from "../src/articles"
+import { prerenderPaths, sitemapLastmod, sitemapPaths } from "../src/routes"
 
 describe("sitemap", () => {
   test("lists each path once on the production origin", () => {
@@ -23,5 +24,17 @@ describe("sitemap", () => {
       expect(sitemapPaths).not.toContain(path)
     }
     for (const path of sitemapPaths) expect(prerenderPaths).toContain(path)
+  })
+
+  test("adds <lastmod> only for paths with a known date", () => {
+    const xml = sitemapXml(SITE_URL, ["/", "/t3-code"], new Map([["/t3-code", "2026-12-07"]]))
+    expect(xml).toContain("<loc>https://matthewferoz.com/t3-code</loc><lastmod>2026-12-07</lastmod>")
+    expect(xml).toContain("<loc>https://matthewferoz.com/</loc></url>")
+  })
+
+  test("dates every article and the articles index", () => {
+    for (const a of articles) expect(sitemapLastmod.get(articlePath(a))).toBe(a.published)
+    expect(sitemapLastmod.get("/articles")).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    for (const path of sitemapLastmod.keys()) expect(sitemapPaths).toContain(path)
   })
 })

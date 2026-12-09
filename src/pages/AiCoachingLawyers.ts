@@ -5,6 +5,7 @@ import { FaqMessage, toggleFaq } from "../components/Faq.ts"
 import { Navbar } from "../components/Navbar.ts"
 import { SiteFooter } from "../components/Footer.ts"
 import { fontAwesome } from "../components/head.ts"
+import { personRef } from "../lib/site.ts"
 
 export const AiCoachingLawyers = Html.component({
   name: "AiCoachingLawyers",
@@ -14,7 +15,7 @@ export const AiCoachingLawyers = Html.component({
   init: () => ({ openFaqs: [] }),
   update: { ToggledFaq: ($, { index }) => $.evolve({ openFaqs: toggleFaq($.model.openFaqs, index) }) },
   head: () => [
-    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for Lawyers", "serviceType": "AI coaching and training for attorneys and law firms", "provider": {"@type": "Person", "name": "Matt Feroz", "url": "https://matthewferoz.com/"}, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for lawyers and attorneys covering legal research, document drafting, contract review, and AI workflow automation with tools like ChatGPT and Claude."}),
+    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for Lawyers", "serviceType": "AI coaching and training for attorneys and law firms", "provider": personRef, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for lawyers and attorneys covering legal research, document drafting, contract review, and AI workflow automation with tools like ChatGPT and Claude."}),
     Head.title("AI Coaching for Lawyers | 1:1 AI Training for Attorneys | Matt Feroz"),
     HtmlHead.meta({ name: "description", content: "AI coaching for lawyers and attorneys. Learn how to use AI tools like ChatGPT and Claude for legal research, drafting, and document review with private 1:1 AI training from Matt Feroz." }),
     HtmlHead.meta({ name: "keywords", content: "AI coaching for lawyers, AI training for attorneys, AI for legal professionals, legal AI tools, ChatGPT for lawyers, Claude for law firms, AI coach for law firms" }),

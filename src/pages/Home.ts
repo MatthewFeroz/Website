@@ -2,28 +2,24 @@ import { Schema } from "effect"
 import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { Navbar } from "../components/Navbar.ts"
-import { SITE_URL } from "../lib/site.ts"
+import { PERSON_ID, SITE_URL, person } from "../lib/site.ts"
 
 const external = { target: "_blank", rel: "noopener" }
 
-// Who Matt is, for search engines and AI answers. The /t3-code page refers to
-// this same node by its @id.
-const person = HtmlHead.jsonLd({
+// Who Matt is and what this site is, for search engines and AI answers. Every
+// other page points at the Person node by its @id.
+const structuredData = HtmlHead.jsonLd({
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${SITE_URL}/#person`,
-  name: "Matt Feroz",
-  alternateName: "Matthew Feroz",
-  url: `${SITE_URL}/`,
-  image: `${SITE_URL}/images/profile/profilepicture.webp`,
-  description: "Matt Feroz makes YouTube videos about AI coding tools and is a maintainer of T3 Code.",
-  knowsAbout: ["T3 Code", "Claude Code", "Codex", "AI coding agents"],
-  sameAs: [
-    "https://www.youtube.com/@MattFeroz",
-    "https://github.com/MatthewFeroz",
-    "https://x.com/matt_feroz",
-    "https://www.linkedin.com/in/matthewferoz/",
-    "https://www.instagram.com/mattferoz"
+  "@graph": [
+    person,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Matt Feroz",
+      url: `${SITE_URL}/`,
+      inLanguage: "en",
+      publisher: { "@id": PERSON_ID }
+    }
   ]
 })
 
@@ -40,7 +36,7 @@ export const Home = Html.component({
       name: "description",
       content: "Matt Feroz makes videos about AI coding tools, maintains T3 Code, and builds tools for coding agents, including OpenEval and DocsHound."
     }),
-    person
+    structuredData
   ],
   view: (h) =>
     h.div.class("page").children(

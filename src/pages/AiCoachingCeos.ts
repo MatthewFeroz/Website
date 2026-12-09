@@ -5,6 +5,7 @@ import { FaqMessage, toggleFaq } from "../components/Faq.ts"
 import { Navbar } from "../components/Navbar.ts"
 import { SiteFooter } from "../components/Footer.ts"
 import { fontAwesome } from "../components/head.ts"
+import { personRef } from "../lib/site.ts"
 
 export const AiCoachingCeos = Html.component({
   name: "AiCoachingCeos",
@@ -14,7 +15,7 @@ export const AiCoachingCeos = Html.component({
   init: () => ({ openFaqs: [] }),
   update: { ToggledFaq: ($, { index }) => $.evolve({ openFaqs: toggleFaq($.model.openFaqs, index) }) },
   head: () => [
-    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for CEOs and Executives", "serviceType": "AI coaching and training for CEOs, executives, and founders", "provider": {"@type": "Person", "name": "Matt Feroz", "url": "https://matthewferoz.com/"}, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for CEOs, executives, and founders covering AI strategy, executive productivity, decision-making, and company-wide AI adoption with tools like ChatGPT and Claude."}),
+    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for CEOs and Executives", "serviceType": "AI coaching and training for CEOs, executives, and founders", "provider": personRef, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for CEOs, executives, and founders covering AI strategy, executive productivity, decision-making, and company-wide AI adoption with tools like ChatGPT and Claude."}),
     Head.title("AI Coaching for CEOs & Executives | 1:1 AI Training for Business Leaders | Matt Feroz"),
     HtmlHead.meta({ name: "description", content: "AI coaching for CEOs, executives, and founders. Learn how to use AI tools like ChatGPT and Claude for strategy, decision-making, and productivity with private 1:1 AI training from Matt Feroz." }),
     HtmlHead.meta({ name: "keywords", content: "AI coaching for CEOs, AI training for executives, AI for business leaders, AI for founders, ChatGPT for executives, Claude for business, AI executive coaching, AI strategy coaching" }),

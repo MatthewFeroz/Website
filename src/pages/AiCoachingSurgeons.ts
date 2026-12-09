@@ -5,6 +5,7 @@ import { FaqMessage, toggleFaq } from "../components/Faq.ts"
 import { Navbar } from "../components/Navbar.ts"
 import { SiteFooter } from "../components/Footer.ts"
 import { fontAwesome } from "../components/head.ts"
+import { personRef } from "../lib/site.ts"
 
 export const AiCoachingSurgeons = Html.component({
   name: "AiCoachingSurgeons",
@@ -14,7 +15,7 @@ export const AiCoachingSurgeons = Html.component({
   init: () => ({ openFaqs: [] }),
   update: { ToggledFaq: ($, { index }) => $.evolve({ openFaqs: toggleFaq($.model.openFaqs, index) }) },
   head: () => [
-    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for Surgeons", "serviceType": "AI coaching and training for surgeons, doctors, and physicians", "provider": {"@type": "Person", "name": "Matt Feroz", "url": "https://matthewferoz.com/"}, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for surgeons and physicians covering clinical documentation, medical research, patient communication, and AI workflow automation with tools like ChatGPT and Claude."}),
+    HtmlHead.jsonLd({"@context": "https://schema.org", "@type": "Service", "name": "AI Coaching for Surgeons", "serviceType": "AI coaching and training for surgeons, doctors, and physicians", "provider": personRef, "areaServed": "Worldwide", "description": "Private 1:1 AI coaching for surgeons and physicians covering clinical documentation, medical research, patient communication, and AI workflow automation with tools like ChatGPT and Claude."}),
     Head.title("AI Coaching for Surgeons | 1:1 AI Training for Doctors & Physicians | Matt Feroz"),
     HtmlHead.meta({ name: "description", content: "AI coaching for surgeons, doctors, and physicians. Learn how to use AI tools like ChatGPT and Claude for clinical documentation, research, and admin work with private 1:1 AI training from Matt Feroz." }),
     HtmlHead.meta({ name: "keywords", content: "AI coaching for surgeons, AI training for doctors, AI for physicians, AI for healthcare professionals, ChatGPT for doctors, Claude for medicine, AI medical documentation" }),
