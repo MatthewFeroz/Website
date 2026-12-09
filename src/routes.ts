@@ -1,5 +1,6 @@
 import { Schema } from "effect"
 import { Route } from "effect/ui"
+import { articlePath, articles } from "./articles/index.ts"
 
 // Every page of matthewferoz.com. Effect UI prints paths without a trailing
 // slash, so `/coaching/` is now `/coaching` (Cloudflare Pages redirects the
@@ -13,6 +14,8 @@ export const AppRoute = Route.union({
   AiCoachingCeos: Route.make("/ai-coaching-for-ceos"),
   AiCoachingLawyers: Route.make("/ai-coaching-for-lawyers"),
   AiCoachingSurgeons: Route.make("/ai-coaching-for-surgeons"),
+  Articles: Route.make("/articles"),
+  Article: Route.make("/articles/:slug", { params: { slug: Schema.String } }),
   Account: Route.make("/account"),
   Courses: Route.make("/courses"),
   Course: Route.make("/courses/course", { search: { slug: Schema.optional(Schema.String) } }),
@@ -48,5 +51,6 @@ export const prerenderPaths: ReadonlyArray<string> = [
   "/platform", "/platform/success", "/privacy", "/terms", "/resume", "/roadmap",
   "/sponsorship", "/quizzes", "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources",
   "/quizzes/diagnostic", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
-  "/404-not-found"
+  "/404-not-found",
+  "/articles", ...articles.map(articlePath)
 ]
