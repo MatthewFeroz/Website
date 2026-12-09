@@ -112,10 +112,18 @@ p {
   transform: translateY(-100%);
 }
 
+/* Three columns at every width: logo, then the hamburger (mobile) or links
+   (desktop) centered on the page, then the SPONSORS button. Equal side
+   columns keep the middle item centered even though the logo is narrower
+   than the button. */
 .nav-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  column-gap: var(--space-md);
+  /* The SPONSORS button's height, so the bar is the same height on pages
+     that show the shorter sign-in button instead. */
+  min-height: 43px;
   max-width: 1100px;
   margin: 0 auto;
   width: 100%;
@@ -123,6 +131,7 @@ p {
 }
 
 .nav-logo {
+  justify-self: start;
   font-weight: 800;
   font-size: 1.2rem;
   color: var(--white);
@@ -344,19 +353,27 @@ p {
   transform: rotate(90deg);
 }
 
-@media (min-width: 900px) {
-  .nav-inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+.nav-cta,
+.nav-actions {
+  justify-self: end;
+}
+
+/* On phones the course pages' sign-in control takes the SPONSORS button's
+   place in the bar; SPONSORS stays in the menu. Keeps the bar on one row and
+   the hamburger centered. */
+@media (max-width: 899px) {
+  .nav-actions:has(.nav-auth-slot:not(:empty)) .nav-cta {
+    display: none;
   }
+  .auth-signin-btn {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 900px) {
   .nav-menu {
     display: flex;
     justify-self: center;
-  }
-  .nav-cta,
-  .nav-actions {
-    justify-self: end;
   }
   .nav-toggle {
     display: none;
