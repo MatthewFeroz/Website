@@ -1,6 +1,7 @@
 import { Schema } from "effect"
 import { Route } from "effect/ui"
 import { articlePath, articles } from "./articles/index.ts"
+import { checkedOn as t3CodeCheckedOn } from "./pages/t3code/content.ts"
 
 // Every page of matthewferoz.com. Effect UI prints paths without a trailing
 // slash, so `/coaching/` is now `/coaching` (Cloudflare Pages redirects the
@@ -65,3 +66,12 @@ const notInSitemap: ReadonlySet<string> = new Set([
 ])
 
 export const sitemapPaths: ReadonlyArray<string> = prerenderPaths.filter((path) => !notInSitemap.has(path))
+
+// <lastmod> dates for pages whose content has a known date. The articles index
+// changes whenever a new article goes up.
+const newestArticle = articles.map((a) => a.published).sort().at(-1)
+export const sitemapLastmod: ReadonlyMap<string, string> = new Map<string, string>([
+  ["/t3-code", t3CodeCheckedOn.iso],
+  ...(newestArticle ? [["/articles", newestArticle] as const] : []),
+  ...articles.map((a) => [articlePath(a), a.published] as const)
+])

@@ -13,6 +13,7 @@
 Written versions of Matt's most-watched videos, each with the video embedded.
 
 - [All articles](https://matthewferoz.com/articles)
+- [Full text of every article](https://matthewferoz.com/llms-full.txt): All the articles below in one Markdown file.
 - [How to Stop Your AI Coding Agent From Shipping Slop](https://matthewferoz.com/articles/stop-shipping-ai-slop): A T3 Code maintainer's rules for AI-assisted pull requests.
 - [T3 Code Features Ranked by a Maintainer](https://matthewferoz.com/articles/t3-code-features-tier-list): T3 Code's core features, from multi-agent orchestration to T3 Connect, ranked S to D tier.
 - [How to Pass Context Between AI Coding Agents With T3 Code](https://matthewferoz.com/articles/t3-code-orchestrator-v2): Orchestrator V2, moving a conversation from Claude Code to Codex, and cross-harness subagents.

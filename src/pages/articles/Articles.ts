@@ -5,9 +5,8 @@ import { articlePath, articles } from "../../articles/index.ts"
 import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { fontAwesome } from "../../components/head.ts"
+import { SITE_URL as SITE, personRef } from "../../lib/site.ts"
 import pageCss from "../../styles/pages/articles.css?url"
-
-const SITE = "https://matthewferoz.com"
 const DESCRIPTION =
   "Written guides from Matt Feroz's YouTube videos on AI coding agents, T3 Code, and shipping software with AI."
 
@@ -32,7 +31,7 @@ export const Articles = Html.component({
       name: "Articles by Matt Feroz",
       url: `${SITE}/articles`,
       description: DESCRIPTION,
-      author: { "@type": "Person", name: "Matt Feroz", url: `${SITE}/` },
+      author: personRef,
       hasPart: articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE}${articlePath(a)}` }))
     }),
     fontAwesome,

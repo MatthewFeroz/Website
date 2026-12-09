@@ -2,17 +2,21 @@ import { plugin as effectUiServer } from "effect/ui/html/HtmlServerVite"
 import type { Plugin } from "vite"
 import { getYouTubeFeed, youtubeErrorResponse, youtubeResponse } from "./lib/youtube.ts"
 import { fetchSubstackPosts } from "./lib/substack.ts"
+import { llmsFullTxt } from "./lib/llms.ts"
 import { sitemapXml } from "./lib/sitemap.ts"
+import { articles } from "./src/articles/index.ts"
 import { SITE_URL } from "./src/lib/site.ts"
-import { sitemapPaths } from "./src/routes.ts"
+import { sitemapLastmod, sitemapPaths } from "./src/routes.ts"
 
-// Writes dist/sitemap.xml from the prerendered routes, once, in the client build.
+// Writes dist/sitemap.xml from the prerendered routes and dist/llms-full.txt
+// from the articles, once, in the client build.
 const sitemap = (): Plugin => ({
   name: "sitemap",
   apply: "build",
   generateBundle() {
     if (this.environment.name !== "client") return
-    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(SITE_URL, sitemapPaths) })
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(SITE_URL, sitemapPaths, sitemapLastmod) })
+    this.emitFile({ type: "asset", fileName: "llms-full.txt", source: llmsFullTxt(SITE_URL, articles) })
   }
 })
 
