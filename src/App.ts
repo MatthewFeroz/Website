@@ -15,6 +15,8 @@ import { Resume } from "./pages/Resume.ts"
 import { Roadmap } from "./pages/Roadmap.ts"
 import { Sponsorship } from "./pages/Sponsorship.ts"
 import { Terms } from "./pages/Terms.ts"
+import { Article } from "./pages/articles/Article.ts"
+import { Articles } from "./pages/articles/Articles.ts"
 import { T3Code } from "./pages/t3code/T3Code.ts"
 import { Course } from "./pages/courses/Course.ts"
 import { Courses } from "./pages/courses/Courses.ts"
@@ -73,6 +75,8 @@ export const App = Html.component({
       AiCoachingCeos: () => AiCoachingCeos(h, { key }),
       AiCoachingLawyers: () => AiCoachingLawyers(h, { key }),
       AiCoachingSurgeons: () => AiCoachingSurgeons(h, { key }),
+      Articles: () => Articles(h, { key }),
+      Article: (route) => Article(h, { key, props: { slug: route.params.slug } }),
       Account: () => Account(h, { key }),
       Courses: () => Courses(h, { key }),
       Course: (route) => Course(h, { key, props: { slug: route.search.slug ?? "" } }),
