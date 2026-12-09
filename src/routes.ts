@@ -32,6 +32,7 @@ export const AppRoute = Route.union({
   Resume: Route.make("/resume"),
   Roadmap: Route.make("/roadmap"),
   Sponsorship: Route.make("/sponsorship"),
+  T3Code: Route.make("/t3-code"),
   Quizzes: Route.make("/quizzes"),
   Quiz: Route.make("/quizzes/quiz", { search: { id: Schema.optional(Schema.String) } }),
   QuizDashboard: Route.make("/quizzes/dashboard"),
@@ -49,8 +50,18 @@ export const prerenderPaths: ReadonlyArray<string> = [
   "/ai-coaching-for-lawyers", "/ai-coaching-for-surgeons", "/account", "/courses",
   "/courses/course", "/courses/admin", "/events", "/newsletter", "/newsletter/confirm",
   "/platform", "/platform/success", "/privacy", "/terms", "/resume", "/roadmap",
-  "/sponsorship", "/quizzes", "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources",
+  "/sponsorship", "/t3-code", "/quizzes", "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources",
   "/quizzes/diagnostic", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
   "/404-not-found",
   "/articles", ...articles.map(articlePath)
 ]
+
+// Prerendered paths left out of sitemap.xml: signed-in pages, pages that need
+// a query string, and confirmation or result screens.
+const notInSitemap: ReadonlySet<string> = new Set([
+  "/account", "/courses/course", "/courses/admin", "/newsletter/confirm", "/platform/success",
+  "/quizzes/quiz", "/quizzes/dashboard", "/quizzes/resources", "/quizzes/diagnostic-quiz", "/quizzes/diagnostic-results",
+  "/404-not-found"
+])
+
+export const sitemapPaths: ReadonlyArray<string> = prerenderPaths.filter((path) => !notInSitemap.has(path))

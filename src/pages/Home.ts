@@ -2,8 +2,30 @@ import { Schema } from "effect"
 import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { Navbar } from "../components/Navbar.ts"
+import { SITE_URL } from "../lib/site.ts"
 
 const external = { target: "_blank", rel: "noopener" }
+
+// Who Matt is, for search engines and AI answers. The /t3-code page refers to
+// this same node by its @id.
+const person = HtmlHead.jsonLd({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: "Matt Feroz",
+  alternateName: "Matthew Feroz",
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/images/profile/profilepicture.webp`,
+  description: "Matt Feroz makes YouTube videos about AI coding tools and is a maintainer of T3 Code.",
+  knowsAbout: ["T3 Code", "Claude Code", "Codex", "AI coding agents"],
+  sameAs: [
+    "https://www.youtube.com/@MattFeroz",
+    "https://github.com/MatthewFeroz",
+    "https://x.com/matt_feroz",
+    "https://www.linkedin.com/in/matthewferoz/",
+    "https://www.instagram.com/mattferoz"
+  ]
+})
 
 export const Home = Html.component({
   name: "Home",
@@ -16,8 +38,9 @@ export const Home = Html.component({
     Head.title("Matt Feroz | I Make Videos About AI"),
     HtmlHead.meta({
       name: "description",
-      content: "Matt Feroz makes videos about AI and builds tools for coding agents, including OpenEval and DocsHound."
-    })
+      content: "Matt Feroz makes videos about AI coding tools, maintains T3 Code, and builds tools for coding agents, including OpenEval and DocsHound."
+    }),
+    person
   ],
   view: (h) =>
     h.div.class("page").children(
@@ -35,10 +58,7 @@ export const Home = Html.component({
           h.nav.class("home-links").attr("aria-label", "Things I've built").children(
             h.a.attrs({ href: "https://www.youtube.com/@MattFeroz", ...external }).children("YouTube"),
             " ",
-            h.a.attrs({
-              href: "https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged",
-              ...external
-            }).children("T3 Code"),
+            h.a.attr("href", "/t3-code").children("T3 Code"),
             " ",
             h.a.attrs({ href: "https://github.com/MatthewFeroz/openeval", ...external }).children("OpenEval"),
             " ",

@@ -2,6 +2,19 @@ import { plugin as effectUiServer } from "effect/ui/html/HtmlServerVite"
 import type { Plugin } from "vite"
 import { getYouTubeFeed, youtubeErrorResponse, youtubeResponse } from "./lib/youtube.ts"
 import { fetchSubstackPosts } from "./lib/substack.ts"
+import { sitemapXml } from "./lib/sitemap.ts"
+import { SITE_URL } from "./src/lib/site.ts"
+import { sitemapPaths } from "./src/routes.ts"
+
+// Writes dist/sitemap.xml from the prerendered routes, once, in the client build.
+const sitemap = (): Plugin => ({
+  name: "sitemap",
+  apply: "build",
+  generateBundle() {
+    if (this.environment.name !== "client") return
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(SITE_URL, sitemapPaths) })
+  }
+})
 
 // In production Cloudflare Pages serves /youtube/videos from functions/, and
 // the newsletter page falls back to Convex for /blog/feed. In `vite dev` this
@@ -47,6 +60,6 @@ const devFeeds = (): Plugin => {
 }
 
 export default {
-  plugins: [devFeeds(), effectUiServer({ entry: "/src/entry.server.ts" })],
+  plugins: [devFeeds(), sitemap(), effectUiServer({ entry: "/src/entry.server.ts" })],
   build: { outDir: "dist" }
 }

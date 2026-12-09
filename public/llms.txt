@@ -1,0 +1,23 @@
+# Matt Feroz
+
+> Matt Feroz makes YouTube videos about AI coding tools (youtube.com/@MattFeroz) and is a maintainer of T3 Code, the open-source app for running Claude Code, Codex and other coding agents from one place. He also builds OpenEval and DocsHound, open-source tools for coding agents.
+
+## T3 Code
+
+- [T3 Code Tutorials](https://matthewferoz.com/t3-code): How to install and set up T3 Code, everyday t3 commands, fixes for common problems, and a written guide to each of Matt's T3 Code videos.
+- [Matt's merged T3 Code pull requests](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged)
+- [Official T3 Code docs](https://t3.codes/docs)
+
+## About Matt
+
+- [Home](https://matthewferoz.com/): Links to Matt's YouTube channel and the projects he builds.
+- [Sponsorship](https://matthewferoz.com/sponsorship): Sponsoring Matt's YouTube videos.
+- [Newsletter](https://matthewferoz.com/newsletter)
+- [Events](https://matthewferoz.com/events)
+- [AI coaching](https://matthewferoz.com/coaching)
+
+## Projects
+
+- [OpenEval](https://github.com/MatthewFeroz/openeval)
+- [DocsHound](https://github.com/MatthewFeroz/docshound)
+- [GitHub](https://github.com/MatthewFeroz)
