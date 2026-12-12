@@ -4,7 +4,9 @@
 
 ## T3 Code
 
-- [T3 Code Tutorials](https://matthewferoz.com/t3-code): How to install and set up T3 Code, everyday t3 commands, fixes for common problems, and a written guide to each of Matt's T3 Code videos.
+- [How Matt Feroz uses T3 Code](https://matthewferoz.com/t3-code) covers switching from Claude Code to Codex mid-thread, running agents from a phone and reviewing AI-written pull requests. Each workflow links to Matt's written guide and the exact moment in his video.
+- [Matt's T3 Code contributions](https://matthewferoz.com/t3-code#contributions) include pull request approvals, the Cite button timing fix and mobile usage widgets.
+- [T3 Code setup and troubleshooting](https://matthewferoz.com/t3-code#setup) includes installation steps, CLI commands and fixes for common problems.
 - [Matt's merged T3 Code pull requests](https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged)
 - [Official T3 Code docs](https://t3.codes/docs)
 

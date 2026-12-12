@@ -5,20 +5,19 @@ import { type Article as ArticleData, type Block, articlePath, findArticle } fro
 import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { fontAwesome } from "../../components/head.ts"
+import { mattFeroz, SITE_URL } from "../../lib/site.ts"
 import pageCss from "../../styles/pages/articles.css?url"
 import { NotFound } from "../NotFound.ts"
-
-const SITE = "https://matthewferoz.com"
-const author = { "@type": "Person", name: "Matt Feroz", url: `${SITE}/` } as const
 
 // `[label](url)` becomes a link and `` `x` `` becomes code; see articles/types.ts.
 export const inline = <M>(h: Html.H<M>, text: string) =>
   text.split(/(\[[^\]]+\]\([^)\s]+\)|`[^`]+`)/).filter(Boolean).map((part) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
     if (link) {
-      const external = link[2].startsWith("http")
-      return h.a.attrs(external ? { href: link[2], target: "_blank", rel: "noopener" } : { href: link[2] })
-        .children(link[1])
+      const [, label, href] = link
+      if (href.startsWith("http")) return h.a.attrs({ href, target: "_blank", rel: "noopener" }).children(label)
+      const crossPageFragment = href.startsWith("/") && href.includes("#")
+      return h.a.attrs(crossPageFragment ? { href, target: "_top" } : { href }).children(label)
     }
     if (part.startsWith("`") && part.endsWith("`")) return h.code(part.slice(1, -1))
     return part
@@ -50,7 +49,7 @@ const readableDate = (iso: string) =>
 const thumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 
 const articleHead = (a: ArticleData) => {
-  const url = `${SITE}${articlePath(a)}`
+  const url = `${SITE_URL}${articlePath(a)}`
   return [
     Head.title(`${a.title} | Matt Feroz`),
     HtmlHead.meta({ name: "description", content: a.description }),
@@ -69,8 +68,8 @@ const articleHead = (a: ArticleData) => {
       description: a.description,
       abstract: a.summary,
       datePublished: a.published,
-      author,
-      publisher: author,
+      author: mattFeroz,
+      publisher: { "@id": mattFeroz["@id"] },
       image: thumbnail(a.video.id),
       mainEntityOfPage: url,
       video: {

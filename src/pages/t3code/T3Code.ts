@@ -1,14 +1,16 @@
 import { Schema } from "effect"
 import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
+import { articlePath } from "../../articles/index.ts"
 import { SiteFooter } from "../../components/Footer.ts"
 import { Navbar } from "../../components/Navbar.ts"
-import { SITE_URL } from "../../lib/site.ts"
+import { mattFeroz, SITE_URL } from "../../lib/site.ts"
 import pageCss from "../../styles/pages/t3-code.css?url"
 import {
   checkedOn,
   cliCommands,
   type Command,
+  contributions,
   faqs,
   fixes,
   isoDuration,
@@ -19,17 +21,16 @@ import {
   type Video,
   type VideoKind,
   videos,
+  workflows,
   youtubeUrl
 } from "./content.ts"
 
-// /t3-code: a written T3 Code setup guide, fixes, and a companion for every
-// T3 Code video on the channel. Everything renders into the prerendered HTML,
-// so search engines and AI answers can read it without running scripts.
-
 const PAGE_URL = `${SITE_URL}/t3-code`
-const TITLE = "T3 Code Tutorials: Setup, Fixes and Video Guides | Matt Feroz"
+const HEADLINE = "How I use T3 Code"
+const TITLE = `${HEADLINE} | Matt Feroz's workflows and setup`
+const IMAGE = `https://i.ytimg.com/vi/${workflows[0].article.video.id}/maxresdefault.jpg`
 const DESCRIPTION =
-  "T3 Code tutorials from a T3 Code maintainer. Install and set up T3 Code with Claude Code or Codex, fix common problems, and follow written guides to every video."
+  "T3 Code maintainer Matt Feroz shows how he switches from Claude Code to Codex mid-thread, runs agents from his phone and reviews AI-written pull requests."
 
 const external = { target: "_blank", rel: "noopener" }
 
@@ -46,23 +47,18 @@ const groups: ReadonlyArray<{ readonly kind: VideoKind; readonly heading: string
   }
 ]
 
-const personRef = { "@id": `${SITE_URL}/#person` }
+const personRef = { "@id": mattFeroz["@id"] }
 
 const structuredData = HtmlHead.jsonLd({
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Matt Feroz",
-      url: `${SITE_URL}/`,
-      sameAs: ["https://www.youtube.com/@MattFeroz", "https://github.com/MatthewFeroz"]
-    },
+    mattFeroz,
     {
       "@type": "SoftwareApplication",
       "@id": `${PAGE_URL}#t3-code`,
       name: "T3 Code",
       url: "https://t3.codes",
+      maintainer: personRef,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "macOS, Windows, Linux, iOS, Android",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
@@ -70,13 +66,21 @@ const structuredData = HtmlHead.jsonLd({
     {
       "@type": "TechArticle",
       "@id": `${PAGE_URL}#guide`,
-      headline: "T3 Code Tutorials: Setup, Fixes and Video Guides",
+      headline: HEADLINE,
+      image: IMAGE,
       description: DESCRIPTION,
       url: PAGE_URL,
       mainEntityOfPage: PAGE_URL,
-      dateModified: checkedOn.iso,
+      dateModified: "2026-12-11",
       author: personRef,
-      about: { "@id": `${PAGE_URL}#t3-code` }
+      about: { "@id": `${PAGE_URL}#t3-code` },
+      hasPart: workflows.map((workflow) => ({
+        "@type": "WebPageElement",
+        "@id": `${PAGE_URL}#${workflow.id}`,
+        name: workflow.title,
+        url: `${PAGE_URL}#${workflow.id}`,
+        citation: `${SITE_URL}${articlePath(workflow.article)}`
+      }))
     },
     {
       "@type": "ItemList",
@@ -165,11 +169,11 @@ export const T3Code = Html.component({
   head: () => [
     Head.title(TITLE),
     HtmlHead.meta({ name: "description", content: DESCRIPTION }),
-    HtmlHead.meta({ property: "og:title", content: "T3 Code Tutorials: Setup, Fixes and Video Guides" }),
+    HtmlHead.meta({ property: "og:title", content: TITLE }),
     HtmlHead.meta({ property: "og:description", content: DESCRIPTION }),
     HtmlHead.meta({ property: "og:type", content: "article" }),
     HtmlHead.meta({ property: "og:url", content: PAGE_URL }),
-    HtmlHead.meta({ property: "og:image", content: thumbnailUrl(videos[0]!.id) }),
+    HtmlHead.meta({ property: "og:image", content: IMAGE }),
     HtmlHead.meta({ name: "twitter:card", content: "summary_large_image" }),
     structuredData,
     HtmlHead.link({ rel: "stylesheet", href: pageCss })
@@ -179,27 +183,56 @@ export const T3Code = Html.component({
       Navbar(h, { props: {} }),
       h.main.class("t3").children(
         h.header.class("t3-hero").children(
-          h.span.class("legal-kicker").children("T3 Code tutorials"),
-          h.h1.class("t3-title").children("T3 Code Tutorials"),
-          h.p.class("t3-lead").children(
-            "I help maintain ",
-            h.a.attrs({ href: "https://t3.codes", ...external }).children("T3 Code"),
-            ", the free, open-source app for running Claude Code, Codex and other coding agents from one place. This page has the setup guide I'd give a friend, fixes for the problems people hit most, and a written guide to every T3 Code video I've made."
+          h.div.class("t3-byline").children(
+            h.img.attrs({ src: "/images/profile/profilepicture.webp", alt: "", width: "44", height: "44" }),
+            h.div.children(h.a.attr("href", "/").children("Matt Feroz"), h.span("T3 Code maintainer"))
           ),
-          h.p.class("t3-proof").children(
-            "Maintainer, ",
-            h.a.attrs({ href: mergedPrs.href, ...external }).children(`${mergedPrs.count} merged PRs`),
-            ". Commands checked against the T3 Code docs on ",
-            h.time.attr("datetime", checkedOn.iso).children(checkedOn.label),
-            "."
+          h.h1.class("t3-title").children(HEADLINE),
+          h.p.class("t3-lead").children(
+            "I started out ",
+            h.a.attrs({ href: youtubeUrl("3X1SO0SFdOY", 1100), ...external }).children("DMing Theo bug reports"),
+            ". Now I help maintain ",
+            h.a.attrs({ href: "https://t3.codes", ...external }).children("T3 Code"),
+            ", the open-source app I use to switch between Claude Code and Codex, run agents from my phone and review the pull requests they write."
           ),
           h.nav.class("t3-toc").attr("aria-label", "On this page").children(
+            h.a.attr("href", "#workflows").children("Workflows"),
+            h.a.attr("href", "#contributions").children("My PRs"),
             h.a.attr("href", "#setup").children("Setup"),
             h.a.attr("href", "#commands").children("Commands"),
             h.a.attr("href", "#fixes").children("Fixes"),
             h.a.attr("href", "#videos").children("Videos"),
             h.a.attr("href", "#faq").children("FAQ")
           )
+        ),
+        h.section.class("t3-section t3-workflows").attrs({ id: "workflows", "aria-label": "My T3 Code workflows" }).children(
+          ...workflows.map((workflow) =>
+            h.article.class("t3-workflow").attr("id", workflow.id).children(
+              h.a.class("t3-video-thumb").attrs({
+                href: youtubeUrl(workflow.article.video.id, workflow.at),
+                ...external,
+                "aria-label": `Watch on YouTube at ${timestamp(workflow.at)}. ${workflow.title}`
+              }).children(
+                h.img.attrs({ src: thumbnailUrl(workflow.article.video.id), alt: "", width: "480", height: "360" }),
+                h.span.class("t3-video-length").children(`▶  Watch at ${timestamp(workflow.at)}`)
+              ),
+              h.div.children(
+                h.h2(workflow.title),
+                h.p(workflow.text),
+                h.a.attr("href", articlePath(workflow.article)).children(`${workflow.link} →`)
+              )
+            )
+          )
+        ),
+        h.section.class("t3-section").attr("id", "contributions").children(
+          h.h2("My T3 Code contributions"),
+          h.ul.class("t3-contributions").children(
+            ...contributions.map(({ pr, text }) => h.li.children(
+              h.a.attrs({ href: `https://github.com/pingdotgg/t3code/pull/${pr}`, "aria-label": `T3 Code pull request ${pr}`, ...external }).children(`#${pr}`),
+              h.span(text)
+            ))
+          ),
+          h.a.attrs({ href: mergedPrs, ...external }).children("All my merged pull requests on GitHub ↗")
         ),
         h.section.class("t3-section").attr("id", "setup").children(
           h.h2("How to set up T3 Code"),
@@ -221,7 +254,9 @@ export const T3Code = Html.component({
         h.section.class("t3-section").attr("id", "commands").children(
           h.h2("Everyday t3 commands"),
           h.p.class("t3-section-intro").children(
-            "The t3 command comes with the CLI install, and the desktop app can add it to your PATH from Settings → About."
+            "The t3 command comes with the CLI install, and the desktop app can add it to your PATH from Settings → About. I checked these commands against the T3 Code docs on ",
+            h.time.attr("datetime", checkedOn.iso).children(checkedOn.label),
+            "."
           ),
           commandList(h, cliCommands)
         ),
@@ -247,7 +282,7 @@ export const T3Code = Html.component({
         h.section.class("t3-section").attr("id", "videos").children(
           h.h2("T3 Code video guides"),
           h.p.class("t3-section-intro").children(
-            "Every T3 Code video on ",
+            "More T3 Code walkthroughs and conversations from ",
             h.a.attrs({ href: "https://www.youtube.com/@MattFeroz", ...external }).children("my channel"),
             ", with what it covers and links straight to each part. T3 Code moves fast, so menus in older videos may have moved."
           ),

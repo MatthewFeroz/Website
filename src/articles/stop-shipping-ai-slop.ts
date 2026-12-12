@@ -28,7 +28,7 @@ export const stopShippingAiSlop: Article = {
       at: 0,
       blocks: [
         "I help maintain [T3 Code](https://github.com/pingdotgg/t3code), one of the most popular open source repositories around, and I see slop at scale every day. Most of it isn't the model's fault. People don't set up their development environment so the agent can push a valuable PR, so it pushes whatever it can.",
-        "Everything below is how I work with agents on T3 Code, and the rules we hand them so a reviewer can trust what comes back."
+        "These are the rules I use in [my T3 Code workflows](/t3-code) so a reviewer can trust what comes back."
       ]
     },
     {

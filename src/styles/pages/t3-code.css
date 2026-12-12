@@ -26,8 +26,29 @@
   color: var(--brand);
 }
 
-.t3-hero {
-  margin-bottom: var(--space-2xl);
+.t3-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-md);
+  line-height: 1.4;
+}
+
+.t3-byline img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.t3-byline a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.t3-byline span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .t3-title {
@@ -38,18 +59,8 @@
 .t3-lead {
   color: #cbd5e1;
   font-size: 1.1rem;
-  max-width: 52rem;
-  margin: 0 0 var(--space-md);
-}
-
-.t3-proof {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  max-width: 48rem;
   margin: 0 0 var(--space-lg);
-}
-
-.t3-proof a {
-  font-weight: 600;
 }
 
 .t3-toc {
@@ -72,9 +83,13 @@
   color: var(--white);
 }
 
-.t3-section {
+.t3-section,
+.t3-workflow {
   scroll-margin-top: calc(var(--navbar-height) + var(--space-md));
-  padding-top: var(--space-2xl);
+}
+
+.t3-section {
+  margin-top: var(--space-2xl);
 }
 
 .t3-section > h2 {
@@ -85,6 +100,61 @@
 .t3-section-intro {
   color: #cbd5e1;
   margin: 0 0 var(--space-lg);
+}
+
+.t3-workflows {
+  margin-top: var(--space-xl);
+}
+
+.t3-workflow {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.t3-workflow:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.t3-workflow h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  margin-bottom: var(--space-sm);
+}
+
+.t3-workflow p {
+  color: #cbd5e1;
+  margin-bottom: 0.65rem;
+}
+
+.t3-workflow a,
+.t3-contributions a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.t3-workflow .t3-video-length {
+  left: 0.6rem;
+  right: auto;
+  bottom: 0.6rem;
+  padding: 0.25rem 0.6rem;
+}
+
+.t3-contributions {
+  margin: var(--space-md) 0;
+  padding: 0;
+  color: #cbd5e1;
+}
+
+.t3-contributions li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: var(--space-md);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Setup steps */
@@ -319,6 +389,12 @@
     padding-top: var(--space-xl);
   }
 
+  .t3-workflow {
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+  }
+
+  .t3-workflow,
   .t3-video {
     grid-template-columns: minmax(0, 1fr);
   }

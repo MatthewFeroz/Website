@@ -80,7 +80,7 @@ export const t3CodeNewFeatures: Article = {
       heading: "How to review GitHub pull requests in T3 Code",
       at: 375,
       blocks: [
-        "Text wrapping was broken in T3 Code at one point. I noticed it and opened the fix from the pull request feature inside the app.",
+        "Text wrapping was broken in T3 Code at one point. I noticed it and opened the fix from the pull request feature inside the app. I've since [added a way to approve PRs right in the header](/t3-code#contributions).",
         "The PR view shows what you'd see on GitHub. You get the timeline and the code changes in a clean diff viewer, so you don't need a separate browser tab. There are buttons to open the PR on GitHub, close it or explain it.",
         "I found one more while recording. You can tell an agent to fix the review findings in the current thread, and it starts working through them. Small touches like this are easy to miss, so spend a few minutes clicking around.",
         "There's also a GitHub panel that shows everything happening in the repositories you work in. Mine showed the T3 Code repo, including a contributor's PR adding the Pi coding agent that ran about 200,000 lines. You can search pull requests from the panel too. Thanks to everyone who contributes to this project."

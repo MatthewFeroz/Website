@@ -3,13 +3,46 @@
 // video notes follow each video's captions. Re-check both when T3 Code ships
 // big changes, and bump `checkedOn`.
 
+import { stopShippingAiSlop } from "../../articles/stop-shipping-ai-slop.ts"
+import { t3CodeNewFeatures } from "../../articles/t3-code-new-features.ts"
+import { t3CodeOrchestratorV2 } from "../../articles/t3-code-orchestrator-v2.ts"
+
 export const checkedOn = { iso: "2026-12-07", label: "December 7, 2026" }
 
-// Count of merged PRs at github.com/pingdotgg/t3code by MatthewFeroz on `checkedOn`.
-export const mergedPrs = {
-  count: 19,
-  href: "https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged"
-}
+export const mergedPrs = "https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+author%3AMatthewFeroz+is%3Amerged"
+
+export const workflows = [
+  {
+    id: "agent-handoff",
+    title: "Switch from Claude Code to Codex mid-thread",
+    text: "In T3 Code, I switch agents in the model picker below the message box. I was working through my OBS settings with Claude when I needed a browser. I switched to Codex and asked it to open a YouTube channel. The whole conversation came with me.",
+    article: t3CodeOrchestratorV2,
+    link: "How I hand off context",
+    at: 116
+  },
+  {
+    id: "phone",
+    title: "Run T3 Code from my phone",
+    text: "I run T3 Code on a Linux server that stays on. In this demo I closed my laptop, opened the same thread on my phone and asked the agent to build a site for my viewers. I could put my phone away while the agent kept working on the server.",
+    article: t3CodeNewFeatures,
+    link: "My remote setup",
+    at: 137
+  },
+  {
+    id: "pr-review",
+    title: "Review an AI-written pull request",
+    text: "I used to check out entire branches just to see what a button looked like. Now I ask for before and after screenshots on UI changes. For a timing bug like the delay on T3 Code's Cite button, I want a recording so I can see the wait.",
+    article: stopShippingAiSlop,
+    link: "My pull request checklist",
+    at: 610
+  }
+]
+
+export const contributions = [
+  { pr: 53235, text: "I added a two-click approval right in the pull request header." },
+  { pr: 33221, text: "I made the Cite button appear as quickly after a double-click as after a drag." },
+  { pr: 11506, text: "I built mobile widgets that show usage across pooled subscriptions." }
+]
 
 // A command line, shown in a code block.
 export interface Command {
@@ -141,6 +174,16 @@ export const faqs: ReadonlyArray<Faq> = [
     question: "What is T3 Code?",
     answer:
       "T3 Code is a free, open-source app for running coding agents like Claude Code and Codex from one place. It runs the agents on your machine with your own subscriptions, and you control them from the desktop app, the web or your phone. Theo Browne's team at T3 Tools makes it, and the source is MIT licensed."
+  },
+  {
+    question: "When do you switch agents instead of starting a subagent?",
+    answer:
+      "I switch agents in T3 Code when I want another agent to continue the same conversation. I use a subagent when I can give it a separate job, like reviewing the backend while I keep working in the main thread."
+  },
+  {
+    question: "Does my laptop need to stay open to use T3 Code on my phone?",
+    answer:
+      "The machine running the agent needs to stay awake and online. If that's your laptop, make sure closing the lid won't put it to sleep. I run my agents on a Linux server so I can close my laptop and pick up the thread on my phone."
   },
   {
     question: "Is T3 Code free?",

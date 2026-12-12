@@ -115,7 +115,7 @@ export const t3CodeOrchestratorV2: Article = {
       blocks: [
         "Most people run agents on their own laptop. I don't think that's where things are going. People walk around holding half-closed laptops so an agent keeps running, and then the Wi-Fi drops.",
         "My rule is that if I can get an agent onto a different machine, I do. My own setup is a VPS, which I don't think is worth paying for. A computer you plug in and leave running costs a bit of electricity, which is far less than a VPS.",
-        "T3 Code runs on laptops, on the web, on Linux and on your phone. With an agent that's always alive on another machine, you can check on important work from anywhere."
+        "In [my T3 Code phone workflow](/t3-code#phone), I close my laptop and keep the same thread going on a Linux server."
       ]
     },
     {

@@ -15,7 +15,7 @@ const links: ReadonlyArray<NavItem> = [
   { _tag: "Link", label: "Coaching", href: "/coaching" },
   { _tag: "Dropdown", label: "Learning", items: [
     { label: "100 Hours Back AI Roadmap", href: "/roadmap" },
-    { label: "T3 Code Tutorials", href: "/t3-code" }
+    { label: "My T3 Code workflows", href: "/t3-code" }
   ] },
   { _tag: "Link", label: "Articles", href: "/articles" },
   { _tag: "Link", label: "Newsletter", href: "/newsletter" }
