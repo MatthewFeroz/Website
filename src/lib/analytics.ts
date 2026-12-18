@@ -20,7 +20,25 @@ const loadPosthog = () =>
     return posthog
   }))
 
+const captureCreatorClick = (event: MouseEvent) => {
+  const link = event.target instanceof Element ? event.target.closest("a") : null
+  if (!(link instanceof HTMLAnchorElement)) return
+  const source_path = location.pathname
+  const placement = link.dataset.sponsorEmail ?? (link.closest("footer") ? "footer" : link.closest("nav") ? "navigation" : "content")
+  const capture = (name: string, video_id?: string) =>
+    loadPosthog().then((posthog) => posthog.capture(name, { source_path, placement, video_id })).catch(() => {})
+
+  if (link.dataset.sponsorEmail) return capture("sponsor_email_click")
+  if (link.origin === location.origin && link.pathname === "/sponsorship") return capture("sponsor_link_click")
+  if (link.hostname !== "www.youtube.com") return
+  if (link.dataset.nextVideo) return capture("next_video_click", link.dataset.nextVideo)
+  if (link.pathname === "/@MattFeroz" || link.pathname === "/@MattFeroz/videos") return capture("youtube_channel_click")
+  const id = link.pathname === "/watch" ? new URL(link.href).searchParams.get("v") : link.pathname.match(/^\/shorts\/([^/]+)/)?.[1]
+  if (id) return capture("youtube_video_click", id)
+}
+
 export const startAnalytics = () => {
+  document.addEventListener("click", captureCreatorClick, true)
   loadPosthog().catch((error) => console.warn("PostHog failed to load", error))
 }
 

@@ -8,6 +8,7 @@ export const t3CodeOrchestratorV2: Article = {
   summary:
     "Orchestrator V2 is the update to T3 Code that lets you pass a conversation from one coding agent to another, like Claude Code to Codex, without pasting the thread. It also lets one agent spawn subagents that run on a different harness. You stop being locked into one tool and can use every subscription you pay for.",
   published: "2026-12-09",
+  modified: "2026-12-18",
   video: {
     id: "D1E44MRofVg",
     title: "T3 Code V2 changes EVERYTHING",
@@ -37,7 +38,15 @@ export const t3CodeOrchestratorV2: Article = {
       at: 112,
       blocks: [
         "In the video I had a thread where Claude Opus 5.5 was helping me with OBS settings. Opus isn't great at computer use, so I picked Codex in the model selector, chose GPT-6.1 Sol and asked it to open a browser and pull up a YouTube channel.",
-        "The handoff went straight from Opus to GPT-6.1 Sol, running in its native Codex harness. It picked up the conversation and the computer use worked. There's no export step and no copy and paste."
+        "The handoff went straight from Opus to GPT-6.1 Sol, running in its native Codex harness. It picked up the conversation and the computer use worked. There's no export step and no copy and paste.",
+        "Try this on a pull request before you let the second agent change any files.",
+        {
+          steps: [
+            "Ask Claude Code to identify the failing behavior and one thing the fix must preserve. Leave the proposed fix in the thread.",
+            "Switch to Codex in the same thread. Ask it to restate the bug, the constraint and the next check without editing anything.",
+            "Compare its answer with the original thread. Have it inspect the current diff and run the check. If a constraint is missing, correct it before continuing."
+          ]
+        }
       ]
     },
     {

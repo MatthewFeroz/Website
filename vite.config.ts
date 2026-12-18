@@ -3,6 +3,7 @@ import type { Plugin } from "vite"
 import { getYouTubeFeed, youtubeErrorResponse, youtubeResponse } from "./lib/youtube.ts"
 import { fetchSubstackPosts } from "./lib/substack.ts"
 import { sitemapXml } from "./lib/sitemap.ts"
+import { articlePath, articles } from "./src/articles/index.ts"
 import { SITE_URL } from "./src/lib/site.ts"
 import { sitemapPaths } from "./src/routes.ts"
 
@@ -12,7 +13,14 @@ const sitemap = (): Plugin => ({
   apply: "build",
   generateBundle() {
     if (this.environment.name !== "client") return
-    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(SITE_URL, sitemapPaths) })
+    const modified = {
+      "/": "2026-12-18",
+      "/contact": "2026-12-18",
+      "/sponsorship": "2026-12-18",
+      "/t3-code": "2026-12-18",
+      ...Object.fromEntries(articles.map((a) => [articlePath(a), a.modified ?? a.published]))
+    }
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml(SITE_URL, sitemapPaths, modified) })
   }
 })
 

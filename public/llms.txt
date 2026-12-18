@@ -24,7 +24,7 @@ Written versions of Matt's most-watched videos, each with the video embedded.
 ## About Matt
 
 - [Home](https://matthewferoz.com/): Links to Matt's YouTube channel and the projects he builds.
-- [Sponsorship](https://matthewferoz.com/sponsorship): Sponsoring Matt's YouTube videos.
+- [Sponsorship](https://matthewferoz.com/sponsorship): Matt Feroz offers developer walkthroughs, video integrations, social promotion and ongoing partnerships. See [NVIDIA](https://www.youtube.com/watch?v=Aj461QwXe1U) and [Boot.dev](https://www.youtube.com/shorts/U0DlFMbRx2E) sponsorships. Email alivecompanybusiness@gmail.com for a quote and availability.
 - [Newsletter](https://matthewferoz.com/newsletter)
 - [Events](https://matthewferoz.com/events)
 - [AI coaching](https://matthewferoz.com/coaching)

@@ -15,7 +15,7 @@ export const Contact = Html.component({
   update: {},
   head: () => [
     Head.title("Contact | Matt Feroz"),
-    HtmlHead.meta({ name: "description", content: "Contact Matt Feroz. Coaching, resources, and insights for aspiring software engineers." }),
+    HtmlHead.meta({ name: "description", content: "Contact Matt Feroz for developer video sponsorships, coaching and general inquiries." }),
     fontAwesome
   ],
   view: (h) =>
@@ -30,9 +30,10 @@ export const Contact = Html.component({
           ),
           h.div.class("hero-content").children(
             h.h1("Contact"),
-            h.p("Reach out for coaching inquiries, collaborations, or general questions."),
+            h.p("For YouTube partnerships, see previous campaigns and request a quote. For coaching and general questions, use the contact form."),
             h.div.class("button-row").children(
-              h.a.class("primary-button").attrs({ href: "https://form.typeform.com/to/VrRYF3dQ", target: "_blank", rel: "noopener" }).onMount(TypeformPopup({"id":"VrRYF3dQ","medium":"hero-cta"})).children("WORK WITH ME")
+              h.a.class("primary-button").attr("href", "/sponsorship").children("SPONSOR A VIDEO"),
+              h.a.class("secondary-button").attrs({ href: "https://form.typeform.com/to/VrRYF3dQ", target: "_blank", rel: "noopener" }).onMount(TypeformPopup({"id":"VrRYF3dQ","medium":"hero-cta"})).children("CONTACT FORM")
             )
           )
         )

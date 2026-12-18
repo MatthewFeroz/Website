@@ -8,6 +8,7 @@ export const stopShippingAiSlop: Article = {
   summary:
     "AI agents ship slop when nobody gives them direction or makes them prove their work. As a maintainer of T3 Code, I review AI-written pull requests every day, and the good ones share a pattern. They come from a frontier model and a person who knew what they wanted, and they arrive with evidence that the change works for real users.",
   published: "2026-12-09",
+  modified: "2026-12-18",
   video: {
     id: "QgnZksrabIs",
     title: "I Maintain T3 Code. Please Stop Shipping AI Slop.",
@@ -95,7 +96,10 @@ export const stopShippingAiSlop: Article = {
       heading: "Verify the real outcome",
       at: 979,
       blocks: [
-        "I think the era of the unit test is mostly over. Unit tests usually check mocked data passing between two functions, and that's not how software fails. I don't want to know that the code is right. I want to know the outcome is right. That means hitting real APIs, running a live server and measuring actual numbers like latency."
+        "I think the era of the unit test is mostly over. Unit tests usually check mocked data passing between two functions, and that's not how software fails. I don't want to know that the code is right. I want to know the outcome is right. That means hitting real APIs, running a live server and measuring actual numbers like latency.",
+        "Take [my fix for the Cite button](https://github.com/pingdotgg/t3code/pull/33221). Drag across some text in an assistant reply and Cite appeared right away. Double-click a word and you had to wait. A screenshot taken a second later would look right in both cases.",
+        "The toolbar had a [500-millisecond timer](https://github.com/pingdotgg/t3code/blob/a9447cedbdfe8690303cc29aa298e801d753abfb/apps/web/src/lib/selectionActions.ts#L3) to see if you’d click a third time. I let it show up immediately below the selection, out of the way of that third click.",
+        "Here’s how to review a change like this. Record a drag and a double-click on the same reply before and after the fix. Play both at normal speed. Then triple-click and check that the selection still expands. A faster button that steals your third click is a new bug."
       ]
     },
     {

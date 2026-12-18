@@ -119,7 +119,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.t3-workflow h2 {
+.t3-workflow h3 {
   font-size: clamp(1.2rem, 2.2vw, 1.45rem);
   margin-bottom: var(--space-sm);
 }

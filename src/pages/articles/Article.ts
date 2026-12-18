@@ -3,6 +3,7 @@ import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { type Article as ArticleData, type Block, articlePath, findArticle } from "../../articles/index.ts"
 import { SiteFooter } from "../../components/Footer.ts"
+import { WatchNext } from "../../components/WatchNext.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { fontAwesome } from "../../components/head.ts"
 import { mattFeroz, SITE_URL } from "../../lib/site.ts"
@@ -68,6 +69,7 @@ const articleHead = (a: ArticleData) => {
       description: a.description,
       abstract: a.summary,
       datePublished: a.published,
+      dateModified: a.modified ?? a.published,
       author: mattFeroz,
       publisher: { "@id": mattFeroz["@id"] },
       image: thumbnail(a.video.id),
@@ -130,7 +132,9 @@ export const Article = Html.component({
             h.p.class("ar-meta").children(
               "By ",
               h.a.attr("href", "/").children("Matt Feroz"),
-              ` · ${readableDate(a.published)} · From the video `,
+              ` · ${readableDate(a.published)}`,
+              a.modified ? ` · Updated ${readableDate(a.modified)}` : "",
+              " · From the video ",
               h.a.attrs({ href: watchUrl(a.video.id), target: "_blank", rel: "noopener" }).children(`“${a.video.title}”`)
             )
           ),
@@ -173,8 +177,11 @@ export const Article = Html.component({
             )
             : null,
           h.aside.class("ar-cta").children(
-            h.p("Want help putting this into practice? I do 1:1 AI coaching."),
-            h.a.class("primary-button").attr("href", "/coaching").children("BOOK A CALL")
+            h.p(WatchNext(h, a.video.id)),
+            h.div.children(
+              h.a.attr("href", "/sponsorship").children("Sponsor a developer video"),
+              h.a.attr("href", "/coaching").children("Book 1:1 AI coaching")
+            )
           )
         )
       ),

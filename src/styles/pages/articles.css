@@ -192,7 +192,7 @@ main.ar-main {
   cursor: pointer;
   font-weight: 600;
   color: var(--white);
-  list-style-position: outside;
+  list-style-position: inside;
 }
 .ar-faq-item p { margin: var(--space-sm) 0 0; }
 
@@ -212,3 +212,7 @@ main.ar-main {
   color: var(--white) !important;
   font-weight: 600;
 }
+
+.ar-cta div { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); }
+.ar-cta div a { color: var(--text-light); text-underline-offset: 3px; }
+.ar-cta div a:hover { color: #ffb27f; }

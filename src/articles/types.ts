@@ -29,6 +29,7 @@ export type Article = {
   readonly summary: string
   // ISO date the article went up.
   readonly published: string
+  readonly modified?: string
   readonly video: {
     readonly id: string
     readonly title: string

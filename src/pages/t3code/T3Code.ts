@@ -3,6 +3,7 @@ import { Head, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { articlePath } from "../../articles/index.ts"
 import { SiteFooter } from "../../components/Footer.ts"
+import { WatchNext } from "../../components/WatchNext.ts"
 import { Navbar } from "../../components/Navbar.ts"
 import { mattFeroz, SITE_URL } from "../../lib/site.ts"
 import pageCss from "../../styles/pages/t3-code.css?url"
@@ -71,7 +72,7 @@ const structuredData = HtmlHead.jsonLd({
       description: DESCRIPTION,
       url: PAGE_URL,
       mainEntityOfPage: PAGE_URL,
-      dateModified: "2026-12-11",
+      dateModified: "2026-12-18",
       author: personRef,
       about: { "@id": `${PAGE_URL}#t3-code` },
       hasPart: workflows.map((workflow) => ({
@@ -155,7 +156,8 @@ const videoCard = <M>(h: Html.H<M>, video: Video) =>
       ...(video.tryIt
         ? [h.h5(video.tryIt.heading), h.ol.class("t3-try").children(...video.tryIt.steps.map((step) => h.li(step)))]
         : []),
-      ...(video.note ? [h.p.class("t3-note").children(video.note)] : [])
+      ...(video.note ? [h.p.class("t3-note").children(video.note)] : []),
+      video.id === "TsE7IGgCrTY" ? h.p(WatchNext(h, video.id)) : null
     )
   )
 
@@ -206,6 +208,10 @@ export const T3Code = Html.component({
           )
         ),
         h.section.class("t3-section t3-workflows").attrs({ id: "workflows", "aria-label": "My T3 Code workflows" }).children(
+          h.h2("Three T3 Code workflows to try in order"),
+          h.p.class("t3-section-intro").children(
+            "Start a task in Claude Code, hand it to Codex, then check on it from your phone. Once you have a pull request, use my review checklist. Each video opens at the relevant step."
+          ),
           ...workflows.map((workflow) =>
             h.article.class("t3-workflow").attr("id", workflow.id).children(
               h.a.class("t3-video-thumb").attrs({
@@ -217,7 +223,7 @@ export const T3Code = Html.component({
                 h.span.class("t3-video-length").children(`▶  Watch at ${timestamp(workflow.at)}`)
               ),
               h.div.children(
-                h.h2(workflow.title),
+                h.h3(workflow.title),
                 h.p(workflow.text),
                 h.a.attr("href", articlePath(workflow.article)).children(`${workflow.link} →`)
               )
@@ -232,7 +238,8 @@ export const T3Code = Html.component({
               h.span(text)
             ))
           ),
-          h.a.attrs({ href: mergedPrs, ...external }).children("All my merged pull requests on GitHub ↗")
+          h.a.attrs({ href: mergedPrs, ...external }).children("All my merged pull requests on GitHub ↗"),
+          h.p("Building a tool for this workflow? ", h.a.attr("href", "/sponsorship").children("Sponsor a developer walkthrough."))
         ),
         h.section.class("t3-section").attr("id", "setup").children(
           h.h2("How to set up T3 Code"),

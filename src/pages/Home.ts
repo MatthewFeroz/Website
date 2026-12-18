@@ -19,7 +19,7 @@ export const Home = Html.component({
   init: () => ({}),
   update: {},
   head: () => [
-    Head.title("Matt Feroz | I Make Videos About AI"),
+    Head.title("Matt Feroz | AI coding videos from a T3 Code maintainer"),
     HtmlHead.meta({
       name: "description",
       content: "Matt Feroz makes videos about AI coding tools, maintains T3 Code, and builds tools for coding agents, including OpenEval and DocsHound."
@@ -39,6 +39,13 @@ export const Home = Html.component({
         ),
         h.div.class("home-intro").children(
           h.h1("I make videos about AI"),
+          h.p.class("home-workflows").children(
+            "I’m Matt Feroz, a T3 Code maintainer. Watch me ",
+            h.a.attrs({ href: "/t3-code#agent-handoff", target: "_top" }).children("switch from Claude Code to Codex"),
+            " or ",
+            h.a.attrs({ href: "/t3-code#pr-review", target: "_top" }).children("review an AI-written pull request"),
+            "."
+          ),
           h.nav.class("home-links").attr("aria-label", "Things I've built").children(
             h.a.attrs({ href: "https://www.youtube.com/@MattFeroz", ...external }).children("YouTube"),
             " ",
@@ -60,7 +67,7 @@ export const Home = Html.component({
         h.a.attrs({ href: "https://x.com/matt_feroz", ...external, "aria-label": "X" }).children("x"),
         h.a.attrs({ href: "https://www.linkedin.com/in/matthewferoz/", ...external, "aria-label": "LinkedIn" }).children("in"),
         h.a.attrs({ href: "https://www.instagram.com/mattferoz", ...external }).children("ig"),
-        h.a.attr("href", "/sponsorship").children("sponsors")
+        h.a.attr("href", "/sponsorship").children("sponsorships")
       )
     )
 })
