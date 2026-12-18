@@ -22,6 +22,7 @@ Written versions of Matt's most-watched videos, each with the video embedded.
 
 ## About Matt
 
+- [About Matt Feroz](https://matthewferoz.com/about): Who Matt is, his work on T3 Code, his open-source projects and where to find him.
 - [Home](https://matthewferoz.com/): Links to Matt's YouTube channel and the projects he builds.
 - [Sponsorship](https://matthewferoz.com/sponsorship): Sponsoring Matt's YouTube videos.
 - [Newsletter](https://matthewferoz.com/newsletter)

@@ -1,6 +1,7 @@
 import { Schema } from "effect"
 import { Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
+import { About } from "./pages/About.ts"
 import { Account } from "./pages/Account.ts"
 import { AiCoaching } from "./pages/AiCoaching.ts"
 import { AiCoachingCeos } from "./pages/AiCoachingCeos.ts"
@@ -68,6 +69,7 @@ export const App = Html.component({
     const key = AppRoute.printPath(route)
     return AppRoute.match(route, {
       Home: () => Home(h, { key }),
+      About: () => About(h, { key }),
       Coaching: () => Coaching(h, { key }),
       Contact: () => Contact(h, { key }),
       Guide: () => Guide(h, { key }),

@@ -8,6 +8,7 @@ import { checkedOn as t3CodeCheckedOn } from "./pages/t3code/content.ts"
 // old form). Old `.html` quiz and course URLs redirect the same way.
 export const AppRoute = Route.union({
   Home: Route.make("/"),
+  About: Route.make("/about"),
   Coaching: Route.make("/coaching"),
   Contact: Route.make("/contact"),
   Guide: Route.make("/guide"),
@@ -47,7 +48,7 @@ export type AppRoute = typeof AppRoute.Type
 
 // Paths written to static HTML at build time (everything but the catch-all).
 export const prerenderPaths: ReadonlyArray<string> = [
-  "/", "/coaching", "/contact", "/guide", "/ai-coaching", "/ai-coaching-for-ceos",
+  "/", "/about", "/coaching", "/contact", "/guide", "/ai-coaching", "/ai-coaching-for-ceos",
   "/ai-coaching-for-lawyers", "/ai-coaching-for-surgeons", "/account", "/courses",
   "/courses/course", "/courses/admin", "/events", "/newsletter", "/newsletter/confirm",
   "/platform", "/platform/success", "/privacy", "/terms", "/resume", "/roadmap",

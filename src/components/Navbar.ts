@@ -18,7 +18,8 @@ const links: ReadonlyArray<NavItem> = [
     { label: "T3 Code Tutorials", href: "/t3-code" }
   ] },
   { _tag: "Link", label: "Articles", href: "/articles" },
-  { _tag: "Link", label: "Newsletter", href: "/newsletter" }
+  { _tag: "Link", label: "Newsletter", href: "/newsletter" },
+  { _tag: "Link", label: "About", href: "/about" }
 ]
 
 const cta = { href: "/sponsorship", full: "SPONSORS", short: "SPONSORS", mobile: "SPONSORS" }
